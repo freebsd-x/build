@@ -330,21 +330,14 @@ executable('xlogin',
 )
 
 # Session components (spawned by compositor services, not launched from the
-# Launchpad): the lock screen (LockService) and the screen saver
-# (ScreenSaverService). Auth is service-side, so these need only the UI dep.
+# Launchpad): the lock screen (LockService). Auth is service-side, so it needs
+# only the UI dep.
 executable('lockscreen',
   'core/lockscreen/src/main.cc',
   include_directories : inc_root,
   dependencies        : [freebsdx_ui_dep],
   install             : true,
 )
-executable('screensaver',
-  'core/screensaver/src/main.cc',
-  include_directories : inc_root,
-  dependencies        : [freebsdx_ui_dep],
-  install             : true,
-)
-
 foreach app : [
   ['videoplayer', 'apps/VideoPlayer.xapp/src/main.cc'],
   ['camera',      'apps/Camera.xapp/src/main.cc'],
@@ -658,6 +651,15 @@ if gtest_dep.found()
       ['core/xserver/tests/unit/personal_parse_test.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep, libcrypto_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xserver idle_policy',
+    executable('xserver_idle_policy_test',
+      ['core/xserver/tests/unit/idle_policy_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
     ),
     suite : 'unit',
   )
