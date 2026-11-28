@@ -235,7 +235,7 @@ executable('xfetch',
    'core/xserver/src/broadcast_stub.cc',
    'core/xserver/src/crash_handler.cc'],
   include_directories : inc_root,
-  dependencies        : [thread_dep, libexecinfo_dep, curl_dep],
+  dependencies        : [thread_dep, libexecinfo_dep, curl_dep, dependency('openssl')],   # (a certificate's missing issuer)
   install             : true,
 )
 
