@@ -297,7 +297,6 @@ foreach app : [
   ['imageviewer', 'apps/ImageViewer.xapp/src/main.cc'],
   ['calendar',    'apps/Calendar.xapp/src/main.cc'],
   ['texteditor',  'apps/TextEditor.xapp/src/main.cc'],
-  ['terminal',    'apps/Terminal.xapp/src/main.cc'],
   ['contacts',    'apps/Contacts.xapp/src/main.cc'],
   ['notes',       'apps/Notes.xapp/src/main.cc'],
   ['archive',     'apps/Archive.xapp/src/main.cc'],
@@ -313,6 +312,27 @@ foreach app : [
     install             : true,
   )
 endforeach
+
+# The terminal: its emulator (vt.cc) beside the app, and that tested on its own.
+executable('terminal',
+  'apps/Terminal.xapp/src/main.cc', 'apps/Terminal.xapp/src/vt.cc',
+  include_directories : inc_root,
+  dependencies        : [freebsdx_ui_dep],
+  install             : true,
+)
+executable('fbx-open', 'apps/Terminal.xapp/src/fbx_open.cc',
+  include_directories : inc_root,
+  install             : true,
+)
+executable('fbx-session', 'core/xserver/cli/fbx_session.cc',
+  include_directories : inc_root,
+  install             : true,
+)
+if gtest_dep.found()
+  test('terminal vt', executable('terminal_vt_test',
+    'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
+    dependencies : [gtest_dep]))
+endif
 
 # ── Applications — with extra dependencies ────────────────────────────────────
 executable('gpudemo',
