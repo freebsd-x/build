@@ -846,6 +846,15 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver xsessiond_seat',
+    executable('xserver_xsessiond_seat_test',
+      ['core/xserver/tests/unit/xsessiond_seat_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver priv_ops',
     executable('xserver_priv_ops_test',
       ['core/xserver/tests/unit/priv_ops_test.cc'],
