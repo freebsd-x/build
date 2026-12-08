@@ -15,7 +15,6 @@ libdrm_dep    = dependency('libdrm',          required : true)
 gbm_dep       = dependency('gbm',             required : true)
 egl_dep       = dependency('egl',             required : true)
 glesv2_dep    = dependency('glesv2',          required : true)
-libseat_dep   = dependency('libseat',         required : true)
 libinput_dep  = dependency('libinput',        required : true)
 libudev_dep   = dependency('libudev',         required : true)
 vulkan_dep    = dependency('vulkan',          required : true)
@@ -175,7 +174,7 @@ import('pkgconfig').generate(
 
 compositor_deps = [
   libdrm_dep, gbm_dep, egl_dep, glesv2_dep,
-  libseat_dep, libinput_dep, libudev_dep,
+  libinput_dep, libudev_dep,
   vulkan_dep, wayland_server_dep,
   freetype_dep, harfbuzz_dep, fontconfig_dep,
   thread_dep, libpng_dep, xkbcommon_dep,
@@ -193,15 +192,14 @@ executable('freebsdx',
   install             : true,
 )
 
-# xsessiond: unified seat + session daemon (phase 1 = authentication). Runs as
-# root (started by rc.d / init), so the unprivileged compositor can verify a
-# password over a socket instead of a per-check setuid exec. libpam for auth;
-# libseat for the opt-in phase-2b libseat-client mode (XSESSIOND_LIBSEAT). No
-# compositor deps. See core/xserver/docs/xsessiond-design.md.
+# xsessiond: the seat + session daemon. Runs as root (started by rc.d), so the
+# unprivileged compositor gets password checks, sessions, seat devices and VT
+# switching over a socket — it does seatd's job, there is no seatd. libpam for
+# auth; no compositor deps. See core/xserver/docs/xsessiond-design.md §16.
 xsessiond_exe = executable('xsessiond',
   ['core/xserver/daemons/xsessiond/xsessiond.cc'],
   include_directories : inc_root,
-  dependencies        : [libpam_dep, libseat_dep],
+  dependencies        : [libpam_dep],
   install             : true,
 )
 
@@ -215,7 +213,6 @@ test('xsessiond smoke',
     'core/xserver/src/xsessiond_client.cc',
     'core/xserver/src/xsessiond_device.cc',
     include_directories : inc_root,
-    dependencies        : [libseat_dep],
   ),
   args    : [xsessiond_exe],
   suite   : 'smoke',
@@ -403,17 +400,15 @@ executable('xpkg',
 
 foreach tool : [
   ['freebsdx-diag', ['tools/diag.cc',
-                     'core/xserver/src/seat_manager.cc',
                      'core/xserver/src/drm_device.cc',
                      'core/xserver/src/cursor_glyphs.cc']],
   ['freebsdx-audit',['tools/system_audit.cc',
-                     'core/xserver/src/seat_manager.cc',
                      'core/xserver/src/drm_device.cc',
                      'core/xserver/src/cursor_glyphs.cc']],
 ]
   executable(tool[0], tool[1],
     include_directories : inc_root,
-    dependencies        : [freebsdx_ui_dep, libseat_dep, libdrm_dep, gbm_dep, vulkan_dep],
+    dependencies        : [freebsdx_ui_dep, libdrm_dep, gbm_dep, vulkan_dep],
     install             : true,
   )
 endforeach
@@ -421,11 +416,10 @@ endforeach
 executable('freebsdx-verify',
   ['tools/auto_verify.cc',
    'core/xshell/src/app_discovery.cc',
-   'core/xserver/src/seat_manager.cc',
    'core/xserver/src/drm_device.cc',
    'core/xserver/src/cursor_glyphs.cc'],
   include_directories : [inc_root, include_directories('core/xshell/include')],
-  dependencies        : [freebsdx_ui_dep, libseat_dep, libdrm_dep, gbm_dep, vulkan_dep],
+  dependencies        : [freebsdx_ui_dep, libdrm_dep, gbm_dep, vulkan_dep],
   install             : true,
 )
 
@@ -484,10 +478,9 @@ executable('icon_montage',
 executable('xserver_visual_test',
   ['core/xserver/src/visual_debugger.cc',
    'core/xserver/src/drm_device.cc',
-   'core/xserver/src/cursor_glyphs.cc',
-   'core/xserver/src/seat_manager.cc'],
+   'core/xserver/src/cursor_glyphs.cc'],
   include_directories : inc_root,
-  dependencies        : [libdrm_dep, libseat_dep],
+  dependencies        : [libdrm_dep],
   install             : false,
 )
 
@@ -1144,7 +1137,7 @@ if gtest_dep.found()
 
   if gmock_dep.found()
 
-    # SeatManager — VT-switch failure and successful dispatch (mock-based)
+    # ISeatManager — dispatch failure and success (mock-based)
     test('xserver seat_manager',
       executable('xserver_seat_manager_test',
         'core/xserver/tests/unit/seat_manager_test.cc',
