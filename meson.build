@@ -219,6 +219,29 @@ test('xsessiond smoke',
   timeout : 30,
 )
 
+# xdrm (kernel/xdrm) — FreeBSD-X's DRM framework. The kernel modules build
+# with bsd.kmod.mk (make -C kernel/xdrm); here the same core and xdrm_fb
+# driver run in userspace (os/user: fake clock, plain pointers) under a
+# harness that routes real libdrm's ioctl()/read() to them.
+if gtest_dep.found()
+  test('xdrm libdrm', executable('xdrm_libdrm_test',
+    'kernel/xdrm/core/xdrm_atomic.c',
+    'kernel/xdrm/core/xdrm_fb.c',
+    'kernel/xdrm/core/xdrm_gem.c',
+    'kernel/xdrm/core/xdrm_ioctl.c',
+    'kernel/xdrm/core/xdrm_mode.c',
+    'kernel/xdrm/core/xdrm_vblank.c',
+    'kernel/xdrm/drivers/fb/xdrm_fbdrv.c',
+    'kernel/xdrm/os/user/xdrm_user.c',
+    'kernel/xdrm/tests/xdrm_harness.c',
+    'kernel/xdrm/tests/xdrm_libdrm_test.cc',
+    include_directories : include_directories('kernel/xdrm/include',
+      'kernel/xdrm/uapi', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
+    c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
+    dependencies        : [gtest_dep, libdrm_dep]),
+    suite : 'xdrm')
+endif
+
 # xblued — FreeBSD-X's Bluetooth daemon (root): owns the adapter over raw HCI
 # (libbluetooth), discovery, names, the paired-device database; serves the
 # compositor on /var/run/xblued.sock. See core/xserver/docs/xblued-design.md.
