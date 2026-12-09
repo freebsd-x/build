@@ -219,6 +219,30 @@ test('xsessiond smoke',
   timeout : 30,
 )
 
+# xblued — FreeBSD-X's Bluetooth daemon (root): owns the adapter over raw HCI
+# (libbluetooth), discovery, names, the paired-device database; serves the
+# compositor on /var/run/xblued.sock. See core/xserver/docs/xblued-design.md.
+libbluetooth_dep = cpp.find_library('bluetooth', required : true)
+xblued_exe = executable('xblued',
+  ['core/xserver/daemons/xblued/xblued.cc'],
+  include_directories : inc_root,
+  dependencies        : [libbluetooth_dep],
+  install             : true,
+)
+
+# Smoke test: the real xblued with this test playing the controller over a
+# socketpair (XBLUED_FAKE_HCI_FD), driven through the real client.
+test('xblued smoke',
+  executable('xblued_smoke_test',
+    'core/xserver/tests/smoke/xblued_daemon_test.cc',
+    'core/xserver/src/xblued_client.cc',
+    include_directories : inc_root,
+  ),
+  args    : [xblued_exe],
+  suite   : 'smoke',
+  timeout : 60,
+)
+
 # ── Daemons (core/xserver/daemons/) ────────────────────────────────────────────
 # xsessiond is defined above. The old per-service stubs (core/services/x*) were
 # retired 2026-11-01: they never ran and never joined XBus; every service lives
@@ -852,6 +876,15 @@ if gtest_dep.found()
   test('xserver xsessiond_seat',
     executable('xserver_xsessiond_seat_test',
       ['core/xserver/tests/unit/xsessiond_seat_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xserver xblued',
+    executable('xserver_xblued_test',
+      ['core/xserver/tests/unit/xblued_test.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
