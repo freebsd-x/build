@@ -240,6 +240,12 @@ if gtest_dep.found()
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
     dependencies        : [gtest_dep, libdrm_dep]),
     suite : 'xdrm')
+  test('xdrm intel readout', executable('xi_readout_test',
+    'kernel/xdrm/drivers/intel/xi_readout.c',
+    'kernel/xdrm/tests/xi_readout_test.cc',
+    include_directories : include_directories('kernel/xdrm/drivers/intel'),
+    dependencies        : gtest_dep),
+    suite : 'xdrm')
 endif
 
 # xblued — FreeBSD-X's Bluetooth daemon (root): owns the adapter over raw HCI
