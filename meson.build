@@ -236,7 +236,7 @@ if gtest_dep.found()
     'kernel/xdrm/tests/xdrm_harness.c',
     'kernel/xdrm/tests/xdrm_libdrm_test.cc',
     include_directories : include_directories('kernel/xdrm/include',
-      'kernel/xdrm/uapi', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
+      'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
     dependencies        : [gtest_dep, libdrm_dep]),
     suite : 'xdrm')
