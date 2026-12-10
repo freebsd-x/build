@@ -614,6 +614,16 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # What's drawn again when something on the screen changes
+  test('xserver scene_damage',
+    executable('xserver_scene_damage_test',
+      'core/xserver/tests/unit/scene_damage_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # Protocol structs — sizes, field layout, RenderMessage geometry round-trip
   test('xserver protocol',
     executable('xserver_protocol_test',
