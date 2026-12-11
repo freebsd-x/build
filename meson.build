@@ -284,6 +284,27 @@ if gtest_dep.found()
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
     dependencies        : [gtest_dep, libdrm_dep]),
     suite : 'xdrm')
+  # Its render engine, on a simulated GPU (tests/xi_gpu_sim.c).
+  test('xdrm intel gpu', executable('xi_gt_test',
+    'kernel/xdrm/core/xdrm_atomic.c',
+    'kernel/xdrm/core/xdrm_edid.c',
+    'kernel/xdrm/core/xdrm_fb.c',
+    'kernel/xdrm/core/xdrm_gem.c',
+    'kernel/xdrm/core/xdrm_ioctl.c',
+    'kernel/xdrm/core/xdrm_mode.c',
+    'kernel/xdrm/core/xdrm_vblank.c',
+    'kernel/xdrm/drivers/fb/xdrm_fbdrv.c',
+    'kernel/xdrm/drivers/intel/xi_gt.c',
+    'kernel/xdrm/drivers/intel/xi_vm.c',
+    'kernel/xdrm/os/user/xdrm_user.c',
+    'kernel/xdrm/tests/xdrm_harness.c',
+    'kernel/xdrm/tests/xi_gpu_sim.c',
+    'kernel/xdrm/tests/xi_gt_test.cc',
+    include_directories : include_directories('kernel/xdrm/include',
+      'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
+    c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
+    dependencies        : [gtest_dep, libdrm_dep]),
+    suite : 'xdrm')
   # The compositor's display code on xdrm_intel on that simulated display.
   test('xdrm intel desktop', executable('xi_desktop_test',
     'kernel/xdrm/core/xdrm_atomic.c',
