@@ -226,6 +226,7 @@ test('xsessiond smoke',
 if gtest_dep.found()
   test('xdrm libdrm', executable('xdrm_libdrm_test',
     'kernel/xdrm/core/xdrm_atomic.c',
+    'kernel/xdrm/core/xdrm_edid.c',
     'kernel/xdrm/core/xdrm_fb.c',
     'kernel/xdrm/core/xdrm_gem.c',
     'kernel/xdrm/core/xdrm_ioctl.c',
@@ -243,6 +244,7 @@ if gtest_dep.found()
   # The compositor's display code on xdrm_fb: frames copied to the screen.
   test('xdrm copy scanout', executable('copy_scanout_test',
     'kernel/xdrm/core/xdrm_atomic.c',
+    'kernel/xdrm/core/xdrm_edid.c',
     'kernel/xdrm/core/xdrm_fb.c',
     'kernel/xdrm/core/xdrm_gem.c',
     'kernel/xdrm/core/xdrm_ioctl.c',
@@ -262,6 +264,7 @@ if gtest_dep.found()
   # xdrm_intel on a simulated display engine (tests/xi_sim.c).
   test('xdrm intel driver', executable('xi_drv_test',
     'kernel/xdrm/core/xdrm_atomic.c',
+    'kernel/xdrm/core/xdrm_edid.c',
     'kernel/xdrm/core/xdrm_fb.c',
     'kernel/xdrm/core/xdrm_gem.c',
     'kernel/xdrm/core/xdrm_ioctl.c',
@@ -269,6 +272,7 @@ if gtest_dep.found()
     'kernel/xdrm/core/xdrm_vblank.c',
     'kernel/xdrm/drivers/fb/xdrm_fbdrv.c',
     'kernel/xdrm/drivers/intel/xi_readout.c',
+    'kernel/xdrm/drivers/intel/xi_aux.c',
     'kernel/xdrm/drivers/intel/xi_drv.c',
     'kernel/xdrm/os/user/xdrm_user.c',
     'kernel/xdrm/tests/xdrm_harness.c',
@@ -282,6 +286,7 @@ if gtest_dep.found()
   # The compositor's display code on xdrm_intel on that simulated display.
   test('xdrm intel desktop', executable('xi_desktop_test',
     'kernel/xdrm/core/xdrm_atomic.c',
+    'kernel/xdrm/core/xdrm_edid.c',
     'kernel/xdrm/core/xdrm_fb.c',
     'kernel/xdrm/core/xdrm_gem.c',
     'kernel/xdrm/core/xdrm_ioctl.c',
@@ -289,6 +294,7 @@ if gtest_dep.found()
     'kernel/xdrm/core/xdrm_vblank.c',
     'kernel/xdrm/drivers/fb/xdrm_fbdrv.c',
     'kernel/xdrm/drivers/intel/xi_readout.c',
+    'kernel/xdrm/drivers/intel/xi_aux.c',
     'kernel/xdrm/drivers/intel/xi_drv.c',
     'kernel/xdrm/os/user/xdrm_user.c',
     'kernel/xdrm/tests/xdrm_harness.c',
