@@ -270,6 +270,13 @@ if gtest_dep.found()
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
     dependencies        : [gtest_dep]),
     suite : 'xdrm')
+  # Reading Intel's DMC program file; with the real one, if installed.
+  test('xdrm intel dmc', executable('xi_dmc_test',
+    'kernel/xdrm/drivers/intel/xi_dmc.c',
+    'kernel/xdrm/tests/xi_dmc_test.cc',
+    c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
+    dependencies        : [gtest_dep]),
+    suite : 'xdrm')
   # xdrm_intel on a simulated display engine (tests/xi_sim.c).
   test('xdrm intel driver', executable('xi_drv_test',
     'kernel/xdrm/core/xdrm_atomic.c',
@@ -286,6 +293,7 @@ if gtest_dep.found()
     'kernel/xdrm/drivers/intel/xi_drv.c',
     'kernel/xdrm/drivers/intel/xi_link.c',
     'kernel/xdrm/drivers/intel/xi_wm.c',
+    'kernel/xdrm/drivers/intel/xi_dmc.c',
     'kernel/xdrm/os/user/xdrm_user.c',
     'kernel/xdrm/tests/xdrm_harness.c',
     'kernel/xdrm/tests/xi_sim.c',
@@ -335,6 +343,7 @@ if gtest_dep.found()
     'kernel/xdrm/drivers/intel/xi_drv.c',
     'kernel/xdrm/drivers/intel/xi_link.c',
     'kernel/xdrm/drivers/intel/xi_wm.c',
+    'kernel/xdrm/drivers/intel/xi_dmc.c',
     'kernel/xdrm/drivers/intel/xi_gem.c',
     'kernel/xdrm/drivers/intel/xi_golden.c',
     'kernel/xdrm/drivers/intel/xi_gt.c',
@@ -364,6 +373,7 @@ if gtest_dep.found()
     'kernel/xdrm/drivers/intel/xi_drv.c',
     'kernel/xdrm/drivers/intel/xi_link.c',
     'kernel/xdrm/drivers/intel/xi_wm.c',
+    'kernel/xdrm/drivers/intel/xi_dmc.c',
     'kernel/xdrm/drivers/intel/xi_gem.c',
     'kernel/xdrm/drivers/intel/xi_golden.c',
     'kernel/xdrm/drivers/intel/xi_gt.c',
@@ -394,6 +404,7 @@ if gtest_dep.found()
     'kernel/xdrm/drivers/intel/xi_drv.c',
     'kernel/xdrm/drivers/intel/xi_link.c',
     'kernel/xdrm/drivers/intel/xi_wm.c',
+    'kernel/xdrm/drivers/intel/xi_dmc.c',
     'kernel/xdrm/drivers/intel/xi_gem.c',
     'kernel/xdrm/drivers/intel/xi_golden.c',
     'kernel/xdrm/drivers/intel/xi_gt.c',
@@ -425,6 +436,7 @@ if gtest_dep.found()
     'kernel/xdrm/drivers/intel/xi_drv.c',
     'kernel/xdrm/drivers/intel/xi_link.c',
     'kernel/xdrm/drivers/intel/xi_wm.c',
+    'kernel/xdrm/drivers/intel/xi_dmc.c',
     'kernel/xdrm/drivers/intel/xi_gem.c',
     'kernel/xdrm/drivers/intel/xi_golden.c',
     'kernel/xdrm/drivers/intel/xi_gt.c',
