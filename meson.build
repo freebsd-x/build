@@ -776,6 +776,16 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # Which client buffers the compositor is done with (BufferReleased)
+  test('xserver buffer_releases',
+    executable('xserver_buffer_releases_test',
+      'core/xserver/tests/unit/buffer_releases_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # Protocol structs — sizes, field layout, RenderMessage geometry round-trip
   test('xserver protocol',
     executable('xserver_protocol_test',
