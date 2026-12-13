@@ -973,6 +973,16 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver sleep_service',
+    executable('xserver_sleep_service_test',
+      ['core/xserver/tests/unit/sleep_service_test.cc',
+       'core/xserver/src/sleep_service.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver idle_policy',
     executable('xserver_idle_policy_test',
       ['core/xserver/tests/unit/idle_policy_test.cc'],
