@@ -1189,6 +1189,18 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver backlight_silent',
+    executable('xserver_backlight_silent_test',
+      ['core/xserver/tests/unit/backlight_silent_test.cc',
+       'core/xserver/src/backlight_service.cc',
+       'core/xserver/src/ipc_socket.cc',
+       'core/xserver/src/xbus_message_pool.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver display_arrange',
     executable('xserver_display_arrange_test',
       ['core/xserver/tests/unit/display_arrange_test.cc'],
