@@ -983,6 +983,15 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver key_repeat',
+    executable('xserver_key_repeat_test',
+      ['core/xserver/tests/unit/key_repeat_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver idle_policy',
     executable('xserver_idle_policy_test',
       ['core/xserver/tests/unit/idle_policy_test.cc'],
