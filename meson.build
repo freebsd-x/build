@@ -101,6 +101,14 @@ compiled_shaders = [
   ]),
 ]
 
+# The shaders are generated into freebsdx.p/, which `meson install` doesn't
+# copy (generator output can't be installed). An installed compositor and its
+# apps look for them in <prefix>/share/freebsdx/freebsdx.p/ (next to the
+# binary first, then there: vulkan_compositor.cc, sdk/xkit/src/engine.cc).
+meson.add_install_script('sh', '-c',
+  'd="$MESON_INSTALL_DESTDIR_PREFIX/share/freebsdx/freebsdx.p" && ' +
+  'install -d -m 755 "$d" && install -m 644 "$MESON_BUILD_ROOT"/freebsdx.p/*.spv "$d"/')
+
 # ── Unified include directories ───────────────────────────────────────────────
 inc_root = include_directories(
   'include',
@@ -983,6 +991,14 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver xbus_policy',
+    executable('xserver_xbus_policy_test',
+      ['core/xserver/tests/unit/xbus_policy_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
   test('xserver key_repeat',
     executable('xserver_key_repeat_test',
       ['core/xserver/tests/unit/key_repeat_test.cc'],
