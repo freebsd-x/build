@@ -109,6 +109,25 @@ meson.add_install_script('sh', '-c',
   'd="$MESON_INSTALL_DESTDIR_PREFIX/share/freebsdx/freebsdx.p" && ' +
   'install -d -m 755 "$d" && install -m 644 "$MESON_BUILD_ROOT"/freebsdx.p/*.spv "$d"/')
 
+# The session commands: fbx-startx starts the desktop on a console, fbx-stopx
+# stops it, fbx-restartx starts it again with what is installed. (Not startx:
+# xinit's owns /usr/local/bin/startx.)
+install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx',
+             'core/xserver/session/fbx-restartx',
+  install_dir  : get_option('bindir'),
+  install_mode : 'rwxr-xr-x')
+
+# The app bundles' manifests and icons (the shell's launcher, file types). The
+# bundles are separate repos under apps/, found at install time; their
+# sources stay behind.
+meson.add_install_script('sh', '-c',
+  'd="$MESON_INSTALL_DESTDIR_PREFIX/share/freebsdx/apps" && install -d -m 755 "$d" && ' +
+  'for b in "$MESON_SOURCE_ROOT"/apps/*.xapp; do ' +
+  '  [ -f "$b/manifest.json" ] || continue; n="$d/$(basename "$b")"; ' +
+  '  install -d -m 755 "$n" && install -m 644 "$b/manifest.json" "$n/" && ' +
+  '  if [ -d "$b/Resources" ]; then cp -R "$b/Resources" "$n/" && chmod -R a+rX,go-w "$n/Resources"; fi; ' +
+  'done')
+
 # ── Unified include directories ───────────────────────────────────────────────
 inc_root = include_directories(
   'include',
@@ -559,12 +578,14 @@ executable('xwebview',
   'sdk/xweb/tools/xweb_view.cc', 'sdk/xweb/src/text_measurer.cc',
   include_directories : inc_root,
   dependencies        : [freebsdx_ui_dep, xweb_dep],
+  install             : true,
 )
 executable('browser',
   'apps/Browser.xapp/src/main.cc', 'sdk/xweb/tools/xweb_view.cc', 'sdk/xweb/src/text_measurer.cc',
   include_directories : inc_root,
   cpp_args            : ['-DXWEB_VIEW_NO_MAIN'],
   dependencies        : [freebsdx_ui_dep, xweb_dep],
+  install             : true,
 )
 
 foreach app : [
