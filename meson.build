@@ -1012,6 +1012,15 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver peer_sandbox',
+    executable('xserver_peer_sandbox_test',
+      ['core/xserver/tests/unit/peer_sandbox_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver xbus_policy',
     executable('xserver_xbus_policy_test',
       ['core/xserver/tests/unit/xbus_policy_test.cc'],
