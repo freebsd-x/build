@@ -1086,6 +1086,14 @@ if gtest_dep.found()
     ),
     suite : 'unit',
   )
+  test('xserver event_loop_rearm',
+    executable('xserver_event_loop_rearm_test',
+      ['core/xserver/tests/unit/event_loop_rearm_test.cc', 'core/xserver/src/event_loop.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
 
   test('xserver idle_policy',
     executable('xserver_idle_policy_test',
