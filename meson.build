@@ -221,7 +221,14 @@ compositor_deps = [
 
 # ── Compositor executable ──────────────────────────────────────────────────────
 executable('freebsdx',
-  compositor_core_srcs + xbus_service_srcs + files('core/xserver/src/main.cc'),
+  compositor_core_srcs + xbus_service_srcs + files(
+    'core/xserver/src/main.cc',
+    # main()'s event loop, in parts (compositor_loop.h).
+    'core/xserver/src/compositor_state.cc',
+    'core/xserver/src/compositor_input.cc',
+    'core/xserver/src/compositor_clients.cc',
+    'core/xserver/src/compositor_frames.cc',
+  ),
   wayland_protocol_srcs,
   compiled_shaders,
   include_directories : inc_root,
