@@ -51,6 +51,16 @@ add_project_arguments(
   language : 'cpp',
 )
 
+# -Dfuzz=true (a separate build folder: build-fuzz): every library gets
+# coverage and ASan + UBSan, so the fuzzers (core/xserver/fuzz,
+# sdk/xweb/fuzz) see into what they call. Only the fuzz targets link the
+# libFuzzer driver; nothing else in such a folder is meant to run.
+if get_option('fuzz')
+  add_project_arguments('-fsanitize=fuzzer-no-link,address,undefined', '-fno-omit-frame-pointer',
+                        '-DFBX_FUZZ=1', language : ['c', 'cpp'])
+  add_project_link_arguments('-fsanitize=address,undefined', language : ['c', 'cpp'])
+endif
+
 libutil_dep    = cpp.find_library('util',    required : true)
 libpam_dep     = cpp.find_library('pam',     required : true)
 libcrypto_dep  = cpp.find_library('crypto',  required : true)
@@ -218,6 +228,37 @@ executable('freebsdx',
   dependencies        : compositor_deps,
   install             : true,
 )
+
+# Fuzz harnesses (review #6): `meson setup build-fuzz -Dfuzz=true`, then
+# core/xserver/fuzz/README.md. Everything a harness links is built with the
+# fuzzer's instrumentation and ASan + UBSan.
+if get_option('fuzz')
+  # (The instrumentation is project-wide, above.)
+  xbus_fuzz = executable('xbus_fuzz',
+    compositor_core_srcs + xbus_service_srcs + files('core/xserver/fuzz/xbus_fuzz.cc'),
+    wayland_protocol_srcs,
+    include_directories : inc_root,
+    dependencies        : compositor_deps,
+    link_args           : ['-fsanitize=fuzzer'],
+  )
+  # Inputs that once crashed it (core/xserver/fuzz/regressions/xbus), replayed.
+  test('xbus_fuzz regressions', find_program('sh'),
+    # Each input on its own (libFuzzer's -runs=0 DIR missed one), listed now.
+    args    : ['-c', 'for f in "$1"/*; do "$2" "$f" || exit 1; done', 'sh',
+               meson.project_source_root() / 'core/xserver/fuzz/regressions/xbus', xbus_fuzz.full_path()],
+    depends : xbus_fuzz,
+    env     : ['FBX_FUZZ_LAST=' + meson.current_build_dir() / 'xbus-fuzz-regression-last-input',
+               'HOME=' + meson.current_build_dir() / 'fuzz-home'],
+    suite   : 'fuzz',
+    timeout : 120,
+  )
+
+  # xweb's JavaScript engine: parser, VM, JIT (sdk/xweb/fuzz).
+  executable('xjs_fuzz', 'sdk/xweb/fuzz/xjs_fuzz.cc',
+    dependencies : [xweb_dep],
+    link_args    : ['-fsanitize=fuzzer'],
+  )
+endif
 
 # xsessiond: the seat + session daemon. Runs as root (started by rc.d), so the
 # unprivileged compositor gets password checks, sessions, seat devices and VT

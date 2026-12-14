@@ -36,3 +36,9 @@ option('socket_path',
   value       : '/tmp/freebsdx.sock',
   description : 'Path for the XBus Unix domain socket',
 )
+
+option('fuzz',
+  type        : 'boolean',
+  value       : false,
+  description : 'Build the libFuzzer harnesses (core/xserver/fuzz, sdk/xweb/fuzz) with ASan + UBSan; use a separate build folder',
+)
