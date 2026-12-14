@@ -191,6 +191,8 @@ freebsdx_ui_dep = declare_dependency(
 sdk_incdir = get_option('includedir') / 'freebsdx'
 install_headers('include/shared/protocol.h', 'include/shared/logger.h',
                 subdir : 'freebsdx/shared')
+# protocol.h includes its parts (review #10).
+install_subdir('include/shared/protocol',      install_dir : sdk_incdir / 'shared')
 install_subdir('sdk/xkit/include/xkit',       install_dir : sdk_incdir)
 install_subdir('sdk/xrender/include/xrender',  install_dir : sdk_incdir)
 install_headers('core/xserver/include/xserver/unique_fd.h',
