@@ -42,3 +42,9 @@ option('fuzz',
   value       : false,
   description : 'Build the libFuzzer harnesses (core/xserver/fuzz, sdk/xweb/fuzz) with ASan + UBSan; use a separate build folder',
 )
+
+option('tests',
+  type        : 'feature',
+  value       : 'auto',
+  description : 'Build the gtest unit tests (auto: when gtest is installed; disabled for packages)',
+)

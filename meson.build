@@ -78,9 +78,10 @@ ffmpeg_deps = [
   libswscale_dep, libswresample_dep,
 ]
 
-# gtest / gmock — optional; consumed by unit tests throughout the tree
-gtest_dep = dependency('gtest', main : true, required : false)
-gmock_dep = dependency('gmock',             required : false)
+# gtest / gmock — consumed by unit tests throughout the tree. -Dtests=disabled
+# skips them (packages build no tests); auto builds them when gtest is found.
+gtest_dep = dependency('gtest', main : true, required : get_option('tests'))
+gmock_dep = dependency('gmock',             required : get_option('tests'))
 
 # ── Shared compositor fragment (single source of truth) ───────────────────────
 # Defines compositor_core_srcs, xbus_service_srcs, compositor_shader_files, and
@@ -1788,17 +1789,17 @@ if gtest_dep.found()
   )
 
   executable('test_ui',
-    'tests/e2e/test_ui.cc',
+    'core/xserver/tests/e2e/test_ui.cc',
     include_directories : inc_root,
     dependencies        : [freebsdx_ui_dep],
   )
   executable('gui_auditor',
-    'tests/e2e/gui_auditor.cc',
+    'core/xserver/tests/e2e/gui_auditor.cc',
     include_directories : inc_root,
     dependencies        : [freebsdx_ui_dep, libpng_dep],
   )
   executable('shell_a11y_test',
-    'tests/e2e/shell_a11y_test.cc',
+    'core/xserver/tests/e2e/shell_a11y_test.cc',
     include_directories : inc_root,
     dependencies        : [freebsdx_ui_dep],
   )
