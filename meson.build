@@ -564,7 +564,8 @@ xshell_panel_srcs = files(
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
 executable('xshell',
-  ['core/xshell/src/main.cc', 'core/xshell/src/shell_broadcast.cc', 'core/xshell/src/app_discovery.cc'] + xshell_panel_srcs,
+  ['core/xshell/src/main.cc', 'core/xshell/src/shell_broadcast.cc', 'core/xshell/src/app_discovery.cc',
+   'core/xshell/src/shell_sandbox.cc'] + xshell_panel_srcs,
   include_directories : [inc_root, include_directories('core/xshell/include')],
   dependencies        : [freebsdx_ui_dep, thread_dep],
   install             : true,
@@ -1461,9 +1462,20 @@ if gtest_dep.found()
   )
 
   # shell_query — quickMathEval recursive-descent evaluator + searchFiles
+  test('xshell shell_sandbox',
+    executable('xshell_shell_sandbox_test',
+      ['core/xshell/tests/shell_sandbox_test.cc',
+       'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/app_discovery.cc'],
+      include_directories : [inc_root, include_directories('core/xshell/include')],
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xshell query',
     executable('xshell_query_test',
-      'core/xshell/tests/query_test.cc',
+      ['core/xshell/tests/query_test.cc',
+       'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/app_discovery.cc'],
       include_directories : [inc_root,
         include_directories('core/xshell/src'),
         include_directories('core/xshell/include')],
