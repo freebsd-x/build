@@ -1054,6 +1054,33 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver mono_mix',
+    executable('xserver_mono_mix_test',
+      ['core/xserver/tests/unit/mono_mix_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xserver usb_eject',
+    executable('xserver_usb_eject_test',
+      ['core/xserver/tests/unit/usb_eject_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xserver wifi_saved',
+    executable('xserver_wifi_saved_test',
+      ['core/xserver/tests/unit/wifi_saved_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver smart_list',
     executable('xserver_smart_list_test',
       ['core/xserver/tests/unit/smart_list_test.cc'],
@@ -1744,6 +1771,9 @@ if gtest_dep.found()
       'core/xserver/src/scrolldir_service.cc',
       'core/xserver/src/micmute_service.cc',
       'core/xserver/src/gps_service.cc',
+      'core/xserver/src/clipboard_service.cc',
+      'core/xserver/src/clipboard_history_service.cc',
+      'core/xserver/src/gamemode_service.cc',
       'core/xserver/src/timezone_service.cc',
       'core/xserver/src/disk_usage_service.cc',
       'core/xserver/src/thermal_service.cc',
