@@ -681,6 +681,11 @@ executable('fbx-session', 'core/xserver/cli/fbx_session.cc',
   include_directories : inc_root,
   install             : true,
 )
+# Developer screen capture (Settings > Developer access; xserver/dev_capture.h).
+executable('fbx-screenshot', 'core/xserver/cli/fbx_screenshot.cc',
+  include_directories : inc_root,
+  install             : true,
+)
 if gtest_dep.found()
   test('terminal vt', executable('terminal_vt_test',
     'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
@@ -844,6 +849,16 @@ executable('xserver_visual_test',
 # These live in core/xserver/meson.build for the standalone build but must be
 # declared here too so they are picked up by the root `meson test --suite unit`.
 if gtest_dep.found()
+
+  # fbx-screenshot's permission (Settings > Developer access)
+  test('xserver dev_capture',
+    executable('xserver_dev_capture_test',
+      'core/xserver/tests/unit/dev_capture_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
 
   # WindowStack — pure logic: hit-testing, geometry, z-order, workspace switching
   test('xserver window_stack',
