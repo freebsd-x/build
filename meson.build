@@ -286,6 +286,10 @@ xsessiond_exe = executable('xsessiond',
   install             : true,
 )
 
+# What xsessiond runs to look for or install a new FreeBSD-X.
+install_data('core/xserver/daemons/xsessiond/freebsdx-update',
+  install_dir : get_option('libexecdir'), install_mode : 'r-xr-xr-x')
+
 # Smoke test: spawn the real xsessiond on a scratch socket and drive the real
 # client (protocol, single-process concurrency, auth/session gating, device
 # SCM_RIGHTS brokering). Plain exit-code test (no gtest). Positive PAM is the
@@ -1342,6 +1346,15 @@ if gtest_dep.found()
   test('xserver xblued',
     executable('xserver_xblued_test',
       ['core/xserver/tests/unit/xblued_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xserver desktop_update',
+    executable('xserver_desktop_update_test',
+      ['core/xserver/tests/unit/desktop_update_test.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
