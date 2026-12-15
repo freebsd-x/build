@@ -130,6 +130,9 @@ install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx'
   install_dir  : get_option('bindir'),
   install_mode : 'rwxr-xr-x')
 
+# Hangul to Hanja (from libhangul, BSD; its terms are at the top of the file).
+install_data('core/xserver/data/hanja.txt', install_dir : get_option('datadir') / 'freebsdx')
+
 # The app bundles' manifests and icons (the shell's launcher, file types). The
 # bundles are separate repos under apps/, found at install time; their
 # sources stay behind.
@@ -1169,6 +1172,17 @@ if gtest_dep.found()
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
+    suite : 'unit',
+  )
+
+  # Hanja lookup and choice list; composing text longer than one message.
+  test('xserver hanja',
+    executable('xserver_hanja_test',
+      ['core/xserver/tests/unit/hanja_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    env   : {'FBX_HANJA' : meson.project_source_root() / 'core/xserver/data/hanja.txt'},
     suite : 'unit',
   )
 
