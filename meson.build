@@ -24,6 +24,7 @@ freetype_dep  = dependency('freetype2',       required : true)
 harfbuzz_dep  = dependency('harfbuzz',        required : true)
 fontconfig_dep= dependency('fontconfig',      required : true)
 libpng_dep    = dependency('libpng16',        required : true)
+libjpeg_dep   = dependency('libjpeg',         required : true)
 thread_dep    = dependency('threads')
 xkbcommon_dep = dependency('xkbcommon',       required : true)
 poppler_cpp_dep = dependency('poppler-cpp',   required : true)
@@ -169,7 +170,7 @@ libfreebsdx_ui = shared_library('freebsdx-ui',
   version      : meson.project_version(),
   soversion    : '1',
   dependencies : [
-    freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, vulkan_dep,
+    freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, libjpeg_dep, vulkan_dep,
     gbm_dep, egl_dep, glesv2_dep, thread_dep, libexecinfo_dep,
   ] + ffmpeg_deps,
   install : true,
@@ -179,7 +180,7 @@ freebsdx_ui_dep = declare_dependency(
   link_with           : libfreebsdx_ui,
   include_directories : inc_root,
   dependencies        : [
-    freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, vulkan_dep,
+    freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, libjpeg_dep, vulkan_dep,
     gbm_dep, egl_dep, glesv2_dep, thread_dep,
   ] + ffmpeg_deps,
 )
@@ -218,7 +219,7 @@ compositor_deps = [
   libinput_dep, libudev_dep,
   vulkan_dep, wayland_server_dep,
   freetype_dep, harfbuzz_dep, fontconfig_dep,
-  thread_dep, libpng_dep, xkbcommon_dep,
+  thread_dep, libpng_dep, libjpeg_dep, xkbcommon_dep,
   libpam_dep, libcrypto_dep, libarchive_dep, libutil_dep, libexecinfo_dep,
   cups_dep,
 ]
@@ -855,6 +856,16 @@ if gtest_dep.found()
   test('xserver key_filters',
     executable('xserver_key_filters_test',
       'core/xserver/tests/unit/key_filters_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # The Wi-Fi signal's strength, from ifconfig
+  test('xserver wifi_signal',
+    executable('xserver_wifi_signal_test',
+      'core/xserver/tests/unit/wifi_signal_test.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
@@ -1817,6 +1828,7 @@ if gtest_dep.found()
         harfbuzz_dep,
         fontconfig_dep,
         libpng_dep,
+        libjpeg_dep,
         thread_dep,
       ],
     ),
