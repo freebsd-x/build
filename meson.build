@@ -850,6 +850,16 @@ executable('xserver_visual_test',
 # declared here too so they are picked up by the root `meson test --suite unit`.
 if gtest_dep.found()
 
+  # Closing a window whose app asks first (kAsksToClose)
+  test('xserver close_requests',
+    executable('xserver_close_requests_test',
+      'core/xserver/tests/unit/close_requests_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # fbx-screenshot's permission (Settings > Developer access)
   test('xserver dev_capture',
     executable('xserver_dev_capture_test',
