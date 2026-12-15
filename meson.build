@@ -121,10 +121,11 @@ meson.add_install_script('sh', '-c',
   'install -d -m 755 "$d" && install -m 644 "$MESON_BUILD_ROOT"/freebsdx.p/*.spv "$d"/')
 
 # The session commands: fbx-startx starts the desktop on a console, fbx-stopx
-# stops it, fbx-restartx starts it again with what is installed. (Not startx:
-# xinit's owns /usr/local/bin/startx.)
+# stops it, fbx-restartx starts it again with what is installed, fbx-hwreport
+# writes what's needed to know about the machine. (Not startx: xinit's owns
+# /usr/local/bin/startx.)
 install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx',
-             'core/xserver/session/fbx-restartx',
+             'core/xserver/session/fbx-restartx', 'core/xserver/session/fbx-hwreport',
   install_dir  : get_option('bindir'),
   install_mode : 'rwxr-xr-x')
 
