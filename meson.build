@@ -851,6 +851,16 @@ executable('xserver_visual_test',
 # declared here too so they are picked up by the root `meson test --suite unit`.
 if gtest_dep.found()
 
+  # Sticky, slow and bounce keys (accessibility)
+  test('xserver key_filters',
+    executable('xserver_key_filters_test',
+      'core/xserver/tests/unit/key_filters_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # Closing a window whose app asks first (kAsksToClose)
   test('xserver close_requests',
     executable('xserver_close_requests_test',
@@ -1716,6 +1726,7 @@ if gtest_dep.found()
       'core/xserver/src/dock_service.cc',
       'core/xserver/src/gesture_service.cc',
       'core/xserver/src/a11y_settings_service.cc',
+      'core/xserver/src/reduce_motion_service.cc',
       'core/xserver/src/speech.cc',
       'core/xserver/src/update_channel_service.cc',
       'core/xserver/src/spatial_audio_service.cc',
