@@ -695,6 +695,9 @@ executable('fbx-screenshot', 'core/xserver/cli/fbx_screenshot.cc',
   install             : true,
 )
 if gtest_dep.found()
+  test('files view', executable('files_view_test',
+    'apps/Files.xapp/tests/files_view_test.cc',
+    dependencies : [gtest_dep]))
   test('terminal vt', executable('terminal_vt_test',
     'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
     dependencies : [gtest_dep]))
