@@ -885,6 +885,16 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # Super on its own: the app launcher
+  test('xserver super_tap',
+    executable('xserver_super_tap_test',
+      'core/xserver/tests/unit/super_tap_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # The Wi-Fi signal's strength, from ifconfig
   test('xserver wifi_signal',
     executable('xserver_wifi_signal_test',
@@ -1507,6 +1517,7 @@ if gtest_dep.found()
     executable('xserver_backlight_silent_test',
       ['core/xserver/tests/unit/backlight_silent_test.cc',
        'core/xserver/src/backlight_service.cc',
+       'core/xserver/src/config_service.cc',
        'core/xserver/src/ipc_socket.cc',
        'core/xserver/src/xbus_message_pool.cc'],
       include_directories : inc_root,
