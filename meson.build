@@ -908,6 +908,19 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # What apps remember, and where their windows open
+  test('xserver app_settings',
+    executable('xserver_app_settings_test',
+      'core/xserver/tests/unit/app_settings_test.cc',
+      'core/xserver/src/app_settings.cc',
+      'core/xserver/src/ipc_socket.cc',
+      'core/xserver/src/xbus_message_pool.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   # What's drawn again when something on the screen changes
   test('xserver scene_damage',
     executable('xserver_scene_damage_test',
