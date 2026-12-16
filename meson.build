@@ -177,7 +177,7 @@ libfreebsdx_ui = shared_library('freebsdx-ui',
   soversion    : '1',
   dependencies : [
     freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, libjpeg_dep, vulkan_dep,
-    gbm_dep, egl_dep, glesv2_dep, thread_dep, libexecinfo_dep,
+    gbm_dep, egl_dep, glesv2_dep, thread_dep, libexecinfo_dep, dependency('zlib'),
   ] + ffmpeg_deps,
   install : true,
 )
@@ -637,6 +637,7 @@ xshell_panel_srcs = files(
   'core/xshell/src/shell_panels_devices.cc',
   'core/xshell/src/shell_panels_display.cc',
   'core/xshell/src/shell_panels_desktop.cc',
+  'core/xshell/src/shell_print.cc',
 )
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
@@ -1020,6 +1021,29 @@ if gtest_dep.found()
       'core/xserver/src/xbus_message_pool.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # The PDFs that are printed, read back with Poppler (they're drawn with the system's fonts)
+  test('xkit print_pdf',
+    executable('xkit_print_pdf_test',
+      'sdk/xkit/tests/unit/print_pdf_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, freebsdx_ui_dep, poppler_cpp_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # Printing: who may, and what lp is told (a stand-in for it)
+  test('xserver print_service',
+    executable('xserver_print_service_test',
+      'core/xserver/tests/unit/print_service_test.cc',
+      'core/xserver/src/print_service.cc',
+      'core/xserver/src/ipc_socket.cc',
+      'core/xserver/src/xbus_message_pool.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep, cups_dep],
     ),
     suite : 'unit',
   )
