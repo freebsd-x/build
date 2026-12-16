@@ -892,6 +892,14 @@ if gtest_dep.found()
   )
 
   # What's drawn again when something on the screen changes
+  test('xserver surface_coverage',
+    executable('xserver_surface_coverage_test',
+      'core/xserver/tests/unit/surface_coverage_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
   test('xserver scene_damage',
     executable('xserver_scene_damage_test',
       'core/xserver/tests/unit/scene_damage_test.cc',
