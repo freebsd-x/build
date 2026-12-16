@@ -605,6 +605,14 @@ test('xblued smoke',
 # retired 2026-11-01: they never ran and never joined XBus; every service lives
 # in the compositor. An out-of-process service registers like xfetch does.
 
+# Reads archives for com.freebsdx.Files, in a sandbox: one for each job.
+xarchive_exe = executable('xarchive',
+  'core/xserver/daemons/xarchive/xarchive.cc',
+  include_directories : inc_root,
+  dependencies        : [libarchive_dep],
+  install             : true,
+)
+
 # Network fetches for sandboxed apps (com.freebsdx.Fetch; spawned by the compositor).
 executable('xfetch',
   ['core/xserver/daemons/xfetch/xfetch.cc',
@@ -640,6 +648,7 @@ xshell_panel_srcs = files(
   'core/xshell/src/shell_panels_display.cc',
   'core/xshell/src/shell_panels_desktop.cc',
   'core/xshell/src/shell_print.cc',
+  'core/xshell/src/shell_ring.cc',
 )
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
@@ -681,7 +690,8 @@ foreach app : [
   ['notes',       'apps/Notes.xapp/src/main.cc'],
   ['archive',     'apps/Archive.xapp/src/main.cc'],
   ['colorpicker', 'apps/ColorPicker.xapp/src/main.cc'],
-  ['weather',     'apps/Weather.xapp/src/main.cc'],
+  ['clock',       ['apps/Clock.xapp/src/main.cc', 'apps/Clock.xapp/src/zones.cc']],
+  ['weather',     ['apps/Weather.xapp/src/main.cc', 'apps/Weather.xapp/src/report.cc']],
   ['diskmanager', 'apps/DiskManager.xapp/src/main.cc'],
   ['fontmanager', 'apps/FontManager.xapp/src/main.cc'],
   ['taskmanager', 'apps/TaskManager.xapp/src/main.cc'],
@@ -716,6 +726,17 @@ executable('fbx-screenshot', 'core/xserver/cli/fbx_screenshot.cc',
 if gtest_dep.found()
   test('files view', executable('files_view_test',
     'apps/Files.xapp/tests/files_view_test.cc',
+    include_directories : inc_root,
+    dependencies : [gtest_dep]))
+  test('clock', executable('clock_test',
+    'apps/Clock.xapp/tests/clock_test.cc', 'apps/Clock.xapp/src/zones.cc',
+    dependencies : [gtest_dep]))
+  test('weather report', executable('weather_report_test',
+    'apps/Weather.xapp/tests/report_test.cc', 'apps/Weather.xapp/src/report.cc',
+    dependencies : [gtest_dep]))
+  test('archive browse', executable('archive_browse_test',
+    'apps/Archive.xapp/tests/browse_test.cc',
+    include_directories : inc_root,
     dependencies : [gtest_dep]))
   test('mail', executable('mail_test',
     'apps/Mail.xapp/tests/mime_test.cc', 'apps/Mail.xapp/tests/imap_test.cc',
@@ -1039,17 +1060,34 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # Opening and making archives, also ones made to do harm
+  test('xserver archive_ops',
+    executable('xserver_archive_ops_test',
+      'core/xserver/tests/unit/archive_ops_test.cc',
+      'core/xserver/src/archive_ops.cc',
+      'core/xserver/src/file_ops.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep, libarchive_dep],
+    ),
+    env   : {'XARCHIVE' : xarchive_exe.full_path()},
+    depends : xarchive_exe,
+    suite : 'unit',
+  )
+
   # ... as the app asks for it
   test('xserver files_service',
     executable('xserver_files_service_test',
       'core/xserver/tests/unit/files_service_test.cc',
       'core/xserver/src/files_service.cc',
+      'core/xserver/src/archive_ops.cc',
       'core/xserver/src/file_ops.cc',
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
       include_directories : inc_root,
-      dependencies        : [gtest_dep, thread_dep],
+      dependencies        : [gtest_dep, thread_dep, libarchive_dep],
     ),
+    env   : {'XARCHIVE' : xarchive_exe.full_path()},
+    depends : xarchive_exe,
     suite : 'unit',
   )
 
@@ -1790,6 +1828,25 @@ if gtest_dep.found()
     ),
     suite : 'unit',
   )
+  test('xserver clock_rules',
+    executable('xserver_clock_rules_test',
+      'core/xserver/tests/unit/clock_rules_test.cc',
+      'core/xserver/src/clock_rules.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+  test('xserver weather_reports',
+    executable('xserver_weather_reports_test',
+      'core/xserver/tests/unit/weather_reports_test.cc',
+      'core/xserver/src/weather_reports.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver weather_parse',
     executable('xserver_weather_parse_test',
       'core/xserver/tests/unit/weather_parse_test.cc',
@@ -2080,6 +2137,7 @@ if gtest_dep.found()
       'core/xserver/src/consent_broker.cc',
       'core/xserver/src/permission_store.cc',
       'core/xserver/src/notif_services.cc',
+      'core/xserver/src/clock_rules.cc',
       'core/xserver/src/calendar_service.cc',
       'core/xserver/src/contacts_service.cc',
       'core/xserver/src/personal_formats.cc',
