@@ -720,6 +720,15 @@ if gtest_dep.found()
     'apps/Mail.xapp/tests/mime_test.cc', 'apps/Mail.xapp/tests/imap_test.cc',
     'apps/Mail.xapp/src/mime.cc', 'apps/Mail.xapp/src/imap.cc',
     dependencies : [gtest_dep]))
+  test('video subtitles', executable('subtitles_test',
+    'apps/VideoPlayer.xapp/tests/subtitles_test.cc', 'apps/VideoPlayer.xapp/src/subtitles.cc',
+    include_directories : inc_root,
+    dependencies : [gtest_dep]))
+  test('music', executable('music_test',
+    'apps/MusicPlayer.xapp/tests/music_test.cc', 'apps/MusicPlayer.xapp/src/library.cc',
+    'apps/MusicPlayer.xapp/src/player.cc',
+    include_directories : inc_root,
+    dependencies : [gtest_dep, freebsdx_ui_dep] + ffmpeg_deps))
   test('terminal vt', executable('terminal_vt_test',
     'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
     dependencies : [gtest_dep]))
@@ -750,9 +759,10 @@ executable('lockscreen',
   install             : true,
 )
 foreach app : [
-  ['videoplayer', 'apps/VideoPlayer.xapp/src/main.cc'],
+  ['videoplayer', ['apps/VideoPlayer.xapp/src/main.cc', 'apps/VideoPlayer.xapp/src/subtitles.cc']],
   ['camera',      'apps/Camera.xapp/src/main.cc'],
-  ['musicplayer', 'apps/MusicPlayer.xapp/src/main.cc'],
+  ['musicplayer', ['apps/MusicPlayer.xapp/src/main.cc', 'apps/MusicPlayer.xapp/src/library.cc',
+                   'apps/MusicPlayer.xapp/src/player.cc', 'apps/MusicPlayer.xapp/src/store.cc']],
 ]
   executable(app[0], app[1],
     include_directories : inc_root,
@@ -1072,6 +1082,21 @@ if gtest_dep.found()
       'core/xserver/src/notes_service.cc',
       'core/xserver/src/personal_formats.cc',
       'core/xserver/src/safe_store.cc',
+      'core/xserver/src/ipc_socket.cc',
+      'core/xserver/src/xbus_message_pool.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # The folder a player may read: which may be chosen, and what the app can do with it
+  test('xserver media_folder',
+    executable('xserver_media_folder_test',
+      'core/xserver/tests/unit/media_folder_test.cc',
+      'core/xserver/src/media_folder_service.cc',
+      'core/xserver/src/file_chooser_service.cc',
+      'core/xserver/src/file_ops.cc',
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
       include_directories : inc_root,
