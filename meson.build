@@ -908,6 +908,31 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # What the Files app does to files: copies, moves, the Trash
+  test('xserver file_ops',
+    executable('xserver_file_ops_test',
+      'core/xserver/tests/unit/file_ops_test.cc',
+      'core/xserver/src/file_ops.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # ... as the app asks for it
+  test('xserver files_service',
+    executable('xserver_files_service_test',
+      'core/xserver/tests/unit/files_service_test.cc',
+      'core/xserver/src/files_service.cc',
+      'core/xserver/src/file_ops.cc',
+      'core/xserver/src/ipc_socket.cc',
+      'core/xserver/src/xbus_message_pool.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   # What apps remember, and where their windows open
   test('xserver app_settings',
     executable('xserver_app_settings_test',
