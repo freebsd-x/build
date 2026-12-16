@@ -681,7 +681,7 @@ executable('browser',
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
   ['settings_app','apps/Settings.xapp/src/main.cc'],
-  ['calculator',  'apps/Calculator.xapp/src/main.cc'],
+  ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       'apps/Files.xapp/src/main.cc'],
   ['calendar',    'apps/Calendar.xapp/src/main.cc'],
@@ -694,7 +694,7 @@ foreach app : [
   ['weather',     ['apps/Weather.xapp/src/main.cc', 'apps/Weather.xapp/src/report.cc']],
   ['diskmanager', 'apps/DiskManager.xapp/src/main.cc'],
   ['fontmanager', 'apps/FontManager.xapp/src/main.cc'],
-  ['taskmanager', 'apps/TaskManager.xapp/src/main.cc'],
+  ['taskmanager', ['apps/TaskManager.xapp/src/main.cc', 'apps/TaskManager.xapp/src/plot.cc', 'apps/TaskManager.xapp/src/tasks.cc']],
 ]
   executable(app[0], app[1],
     include_directories : inc_root,
@@ -727,6 +727,15 @@ if gtest_dep.found()
   test('files view', executable('files_view_test',
     'apps/Files.xapp/tests/files_view_test.cc',
     include_directories : inc_root,
+    dependencies : [gtest_dep]))
+  test('calculator', executable('calculator_test',
+    'apps/Calculator.xapp/tests/maths_test.cc', 'apps/Calculator.xapp/src/maths.cc',
+    dependencies : [gtest_dep]))
+  test('task manager', executable('tasks_test',
+    'apps/TaskManager.xapp/tests/tasks_test.cc', 'apps/TaskManager.xapp/src/tasks.cc',
+    dependencies : [gtest_dep]))
+  test('maps places', executable('places_test',
+    'apps/Maps.xapp/tests/places_test.cc', 'apps/Maps.xapp/src/places.cc',
     dependencies : [gtest_dep]))
   test('clock', executable('clock_test',
     'apps/Clock.xapp/tests/clock_test.cc', 'apps/Clock.xapp/src/zones.cc',
@@ -814,7 +823,7 @@ executable('pdfviewer',
 
 # Maps needs libpng (tiles); its network goes through com.freebsdx.Fetch (xfetch).
 executable('maps',
-  'apps/Maps.xapp/src/main.cc',
+  'apps/Maps.xapp/src/main.cc', 'apps/Maps.xapp/src/places.cc',
   include_directories : inc_root,
   dependencies        : [freebsdx_ui_dep, libpng_dep],
   install             : true,
