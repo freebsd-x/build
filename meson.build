@@ -31,6 +31,8 @@ libjpeg_dep   = dependency('libjpeg',         required : true)
 thread_dep    = dependency('threads')
 xkbcommon_dep = dependency('xkbcommon',       required : true)
 poppler_cpp_dep = dependency('poppler-cpp',   required : true)
+# (the contents pages of a PDF aren't in poppler-cpp)
+poppler_dep     = dependency('poppler',       required : true)
 cups_dep      = dependency('cups',            required : true)
 curl_dep      = dependency('libcurl',         required : true)
 
@@ -673,7 +675,6 @@ foreach app : [
   ['calculator',  'apps/Calculator.xapp/src/main.cc'],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       'apps/Files.xapp/src/main.cc'],
-  ['imageviewer', 'apps/ImageViewer.xapp/src/main.cc'],
   ['calendar',    'apps/Calendar.xapp/src/main.cc'],
   ['texteditor',  'apps/TextEditor.xapp/src/main.cc'],
   ['contacts',    'apps/Contacts.xapp/src/main.cc'],
@@ -729,6 +730,14 @@ if gtest_dep.found()
     'apps/MusicPlayer.xapp/src/player.cc',
     include_directories : inc_root,
     dependencies : [gtest_dep, freebsdx_ui_dep] + ffmpeg_deps))
+  test('image viewer', executable('image_viewer_test',
+    'apps/ImageViewer.xapp/tests/picture_test.cc', 'apps/ImageViewer.xapp/src/edit.cc',
+    'apps/ImageViewer.xapp/src/details.cc', 'apps/ImageViewer.xapp/src/save.cc',
+    include_directories : inc_root,
+    dependencies : [gtest_dep, freebsdx_ui_dep, dependency('zlib')] + ffmpeg_deps))
+  test('pdf viewer', executable('pdf_viewer_test',
+    'apps/PDFViewer.xapp/tests/pdf_test.cc', 'apps/PDFViewer.xapp/src/document.cc', 'apps/PDFViewer.xapp/src/text.cc',
+    dependencies : [gtest_dep, poppler_cpp_dep, poppler_dep]))
   test('terminal vt', executable('terminal_vt_test',
     'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
     dependencies : [gtest_dep]))
@@ -761,20 +770,24 @@ executable('lockscreen',
 foreach app : [
   ['videoplayer', ['apps/VideoPlayer.xapp/src/main.cc', 'apps/VideoPlayer.xapp/src/subtitles.cc']],
   ['camera',      'apps/Camera.xapp/src/main.cc'],
+  ['imageviewer', ['apps/ImageViewer.xapp/src/main.cc', 'apps/ImageViewer.xapp/src/edit.cc',
+                   'apps/ImageViewer.xapp/src/details.cc', 'apps/ImageViewer.xapp/src/save.cc',
+                   'apps/ImageViewer.xapp/src/loader.cc', 'apps/ImageViewer.xapp/src/view.cc']],
   ['musicplayer', ['apps/MusicPlayer.xapp/src/main.cc', 'apps/MusicPlayer.xapp/src/library.cc',
                    'apps/MusicPlayer.xapp/src/player.cc', 'apps/MusicPlayer.xapp/src/store.cc']],
 ]
   executable(app[0], app[1],
     include_directories : inc_root,
-    dependencies        : [freebsdx_ui_dep] + ffmpeg_deps,
+    dependencies        : [freebsdx_ui_dep, dependency('zlib')] + ffmpeg_deps,
     install             : true,
   )
 endforeach
 
 executable('pdfviewer',
-  'apps/PDFViewer.xapp/src/main.cc',
+  'apps/PDFViewer.xapp/src/main.cc', 'apps/PDFViewer.xapp/src/page_view.cc', 'apps/PDFViewer.xapp/src/reader.cc',
+  'apps/PDFViewer.xapp/src/document.cc', 'apps/PDFViewer.xapp/src/text.cc', 'apps/PDFViewer.xapp/src/system_fonts.cc',
   include_directories : inc_root,
-  dependencies        : [freebsdx_ui_dep, poppler_cpp_dep],
+  dependencies        : [freebsdx_ui_dep, poppler_cpp_dep, poppler_dep, fontconfig_dep, freetype_dep],
   install             : true,
 )
 
