@@ -613,6 +613,14 @@ xarchive_exe = executable('xarchive',
   install             : true,
 )
 
+# Makes the video when the screen is recorded, in a sandbox: one for each recording.
+executable('xrecord',
+  'core/xserver/daemons/xrecord/xrecord.cc',
+  include_directories : inc_root,
+  dependencies        : [libavformat_dep, libavcodec_dep, libavutil_dep, libswscale_dep],
+  install             : true,
+)
+
 # Network fetches for sandboxed apps (com.freebsdx.Fetch; spawned by the compositor).
 executable('xfetch',
   ['core/xserver/daemons/xfetch/xfetch.cc',
@@ -630,6 +638,7 @@ subdir('core/wayland-bridge/build_common')
 executable('xwayland-bridge',
   ['core/wayland-bridge/src/main.cc',
    'core/wayland-bridge/src/wayland_bridge.cc',
+   'core/wayland-bridge/src/clipboard.cc',
    'core/wayland-bridge/src/xwayland_manager.cc',
    'core/xserver/src/ipc_socket.cc',
    'core/xserver/src/xbus_message_pool.cc',
@@ -650,6 +659,7 @@ xshell_panel_srcs = files(
   'core/xshell/src/shell_print.cc',
   'core/xshell/src/shell_ring.cc',
   'core/xshell/src/shell_taskbar.cc',
+  'core/xshell/src/shell_capture.cc',
 )
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
@@ -763,7 +773,7 @@ if gtest_dep.found()
     include_directories : inc_root,
     dependencies : [gtest_dep, freebsdx_ui_dep] + ffmpeg_deps))
   test('image viewer', executable('image_viewer_test',
-    'apps/ImageViewer.xapp/tests/picture_test.cc', 'apps/ImageViewer.xapp/src/edit.cc',
+    'apps/ImageViewer.xapp/tests/picture_test.cc', 'apps/ImageViewer.xapp/src/edit.cc', 'apps/ImageViewer.xapp/src/words.cc',
     'apps/ImageViewer.xapp/src/details.cc', 'apps/ImageViewer.xapp/src/save.cc',
     include_directories : inc_root,
     dependencies : [gtest_dep, freebsdx_ui_dep, dependency('zlib')] + ffmpeg_deps))
@@ -804,7 +814,8 @@ foreach app : [
   ['camera',      'apps/Camera.xapp/src/main.cc'],
   ['imageviewer', ['apps/ImageViewer.xapp/src/main.cc', 'apps/ImageViewer.xapp/src/edit.cc',
                    'apps/ImageViewer.xapp/src/details.cc', 'apps/ImageViewer.xapp/src/save.cc',
-                   'apps/ImageViewer.xapp/src/loader.cc', 'apps/ImageViewer.xapp/src/view.cc']],
+                   'apps/ImageViewer.xapp/src/loader.cc', 'apps/ImageViewer.xapp/src/view.cc',
+                   'apps/ImageViewer.xapp/src/words.cc']],
   ['musicplayer', ['apps/MusicPlayer.xapp/src/main.cc', 'apps/MusicPlayer.xapp/src/library.cc',
                    'apps/MusicPlayer.xapp/src/player.cc', 'apps/MusicPlayer.xapp/src/store.cc']],
 ]
@@ -1942,6 +1953,16 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # Recording the screen: the video's size, the sounds on one line of time.
+  test('Recording',
+    executable('record_test',
+      'core/xserver/tests/unit/record_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # xshell shell_helpers.h — parseTimerInput, fmtCountdown, parseCalInput,
   # fmtHeatmap, fmtNetSpark, dndCountdownStr (header-only, no deps)
   test('xshell helpers',
@@ -1950,6 +1971,15 @@ if gtest_dep.found()
       include_directories : [inc_root,
         include_directories('core/xshell/src'),
         include_directories('core/xshell/include')],
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xshell capture',
+    executable('xshell_capture_test',
+      'core/xshell/tests/capture_test.cc',
+      include_directories : [inc_root, include_directories('core/xshell/src')],
       dependencies        : [gtest_dep],
     ),
     suite : 'unit',
