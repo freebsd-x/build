@@ -1117,6 +1117,14 @@ if gtest_dep.found()
     ),
     suite : 'unit',
   )
+  test('xserver remote_test',
+    executable('xserver_remote_test_test',
+      ['core/xserver/tests/unit/remote_test_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
   test('xserver key_repeat',
     executable('xserver_key_repeat_test',
       ['core/xserver/tests/unit/key_repeat_test.cc'],
