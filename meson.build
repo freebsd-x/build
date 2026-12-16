@@ -654,7 +654,8 @@ xshell_panel_srcs = files(
 # ── Desktop shell ──────────────────────────────────────────────────────────────
 executable('xshell',
   ['core/xshell/src/main.cc', 'core/xshell/src/shell_broadcast.cc', 'core/xshell/src/app_discovery.cc',
-   'core/xshell/src/shell_sandbox.cc'] + xshell_panel_srcs,
+   'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/shell_notices.cc', 'core/xshell/src/shell_search.cc',
+   'apps/Calculator.xapp/src/maths.cc'] + xshell_panel_srcs,
   include_directories : [inc_root, include_directories('core/xshell/include')],
   dependencies        : [freebsdx_ui_dep, thread_dep],
   install             : true,
@@ -1128,6 +1129,15 @@ if gtest_dep.found()
     executable('xserver_personal_data_test',
       'core/xserver/tests/unit/personal_data_test.cc',
       'core/xserver/src/personal_formats.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+  # The notifications kept until they're cleared
+  test('xserver notices',
+    executable('xserver_notice_book_test',
+      'core/xserver/tests/unit/notice_book_test.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
@@ -1944,7 +1954,6 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
-  # shell_query — quickMathEval recursive-descent evaluator + searchFiles
   test('xshell shell_sandbox',
     executable('xshell_shell_sandbox_test',
       ['core/xshell/tests/shell_sandbox_test.cc',
@@ -1955,9 +1964,10 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
-  test('xshell query',
-    executable('xshell_query_test',
-      ['core/xshell/tests/query_test.cc',
+  # What the search window finds, and what it puts first
+  test('xshell find',
+    executable('xshell_find_test',
+      ['core/xshell/tests/find_test.cc', 'apps/Calculator.xapp/src/maths.cc',
        'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/app_discovery.cc'],
       include_directories : [inc_root,
         include_directories('core/xshell/src'),
