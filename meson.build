@@ -649,6 +649,7 @@ xshell_panel_srcs = files(
   'core/xshell/src/shell_panels_desktop.cc',
   'core/xshell/src/shell_print.cc',
   'core/xshell/src/shell_ring.cc',
+  'core/xshell/src/shell_taskbar.cc',
 )
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
@@ -1946,6 +1947,17 @@ if gtest_dep.found()
   test('xshell helpers',
     executable('xshell_helpers_test',
       'core/xshell/tests/helpers_test.cc',
+      include_directories : [inc_root,
+        include_directories('core/xshell/src'),
+        include_directories('core/xshell/include')],
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xshell windows',
+    executable('xshell_windows_test',
+      'core/xshell/tests/windows_test.cc',
       include_directories : [inc_root,
         include_directories('core/xshell/src'),
         include_directories('core/xshell/include')],
