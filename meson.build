@@ -1048,6 +1048,33 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # Notes, events and contacts: repeats, the text they're kept in, .ics and .vcf files
+  test('xserver personal_data',
+    executable('xserver_personal_data_test',
+      'core/xserver/tests/unit/personal_data_test.cc',
+      'core/xserver/src/personal_formats.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+  # …and their services: what's saved, read of earlier files, and when reminders come
+  test('xserver own_data',
+    executable('xserver_own_data_test',
+      'core/xserver/tests/unit/own_data_test.cc',
+      'core/xserver/src/calendar_service.cc',
+      'core/xserver/src/contacts_service.cc',
+      'core/xserver/src/notes_service.cc',
+      'core/xserver/src/personal_formats.cc',
+      'core/xserver/src/safe_store.cc',
+      'core/xserver/src/ipc_socket.cc',
+      'core/xserver/src/xbus_message_pool.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   # What apps remember, and where their windows open
   test('xserver app_settings',
     executable('xserver_app_settings_test',
@@ -2011,6 +2038,9 @@ if gtest_dep.found()
       'core/xserver/src/permission_store.cc',
       'core/xserver/src/notif_services.cc',
       'core/xserver/src/calendar_service.cc',
+      'core/xserver/src/contacts_service.cc',
+      'core/xserver/src/personal_formats.cc',
+      'core/xserver/src/safe_store.cc',
       'core/xserver/src/lock_service_stub.cc',
       'core/xserver/src/battery_health_service.cc',
       'core/xserver/src/audio_output_service.cc',
