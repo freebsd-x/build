@@ -716,6 +716,10 @@ if gtest_dep.found()
   test('files view', executable('files_view_test',
     'apps/Files.xapp/tests/files_view_test.cc',
     dependencies : [gtest_dep]))
+  test('mail', executable('mail_test',
+    'apps/Mail.xapp/tests/mime_test.cc', 'apps/Mail.xapp/tests/imap_test.cc',
+    'apps/Mail.xapp/src/mime.cc', 'apps/Mail.xapp/src/imap.cc',
+    dependencies : [gtest_dep]))
   test('terminal vt', executable('terminal_vt_test',
     'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
     dependencies : [gtest_dep]))
@@ -774,7 +778,8 @@ executable('maps',
 
 # Mail needs libcurl (IMAP + SMTP transport).
 executable('mail',
-  'apps/Mail.xapp/src/main.cc',
+  'apps/Mail.xapp/src/main.cc', 'apps/Mail.xapp/src/mime.cc', 'apps/Mail.xapp/src/imap.cc',
+  'apps/Mail.xapp/src/store.cc', 'apps/Mail.xapp/src/session.cc',
   include_directories : inc_root,
   dependencies        : [freebsdx_ui_dep, curl_dep],
   install             : true,
