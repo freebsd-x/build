@@ -652,7 +652,6 @@ executable('browser',
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
   ['settings_app','apps/Settings.xapp/src/main.cc'],
-  ['installer',   'apps/Installer.xapp/src/main.cc'],
   ['calculator',  'apps/Calculator.xapp/src/main.cc'],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       'apps/Files.xapp/src/main.cc'],
@@ -1388,6 +1387,24 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xserver disk_ops',
+    executable('xserver_disk_ops_test',
+      ['core/xserver/tests/unit/disk_ops_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xserver vpn_conf',
+    executable('xserver_vpn_conf_test',
+      ['core/xserver/tests/unit/vpn_conf_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver priv_ops',
     executable('xserver_priv_ops_test',
       ['core/xserver/tests/unit/priv_ops_test.cc'],
@@ -1784,6 +1801,7 @@ if gtest_dep.found()
       'core/xserver/src/pointer_service.cc',
       'core/xserver/src/color_filter_service.cc',
       'core/xserver/src/nightlight_service.cc',
+      'core/xserver/src/night_shift_service.cc',
       'core/xserver/src/touchpad_service.cc',
       'core/xserver/src/display_scale_service.cc',
       'core/xserver/src/system_sounds_service.cc',
