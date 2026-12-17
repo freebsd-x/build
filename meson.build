@@ -895,6 +895,16 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # When the shell is started again after a crash
+  test('xserver shell_keeper',
+    executable('xserver_shell_keeper_test',
+      'core/xserver/tests/unit/shell_keeper_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # The Wi-Fi signal's strength, from ifconfig
   test('xserver wifi_signal',
     executable('xserver_wifi_signal_test',
