@@ -905,6 +905,16 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # When the shell is taken to have frozen
+  test('xserver shell_watch',
+    executable('xserver_shell_watch_test',
+      'core/xserver/tests/unit/shell_watch_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # The Wi-Fi signal's strength, from ifconfig
   test('xserver wifi_signal',
     executable('xserver_wifi_signal_test',
