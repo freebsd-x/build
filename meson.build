@@ -7,7 +7,10 @@
 # keep those roughly aligned with core/xserver/meson.build.
 project('freebsdx', ['c', 'cpp'],
   version         : '1.0.0',
-  default_options : ['warning_level=3', 'cpp_std=c++23', 'c_std=c11'],
+  # debugoptimized: an unoptimised build (meson's default, debug) started the desktop 3.6×
+  # slower (2.06 s to a taskbar, 0.57 s); symbols are kept, for readable crashes. Tests
+  # under the sanitizers ask for debug themselves (scripts/sanitize-tests.sh, CI).
+  default_options : ['warning_level=3', 'cpp_std=c++23', 'c_std=c11', 'buildtype=debugoptimized'],
 )
 
 # ── External dependencies ──────────────────────────────────────────────────────
