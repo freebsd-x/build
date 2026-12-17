@@ -779,6 +779,36 @@ executable('mail',
   install             : true,
 )
 
+# Assistant: talks to the AI server the user chose (Claude, an OpenAI-style
+# service, or a model on this machine), over a socket the compositor opens once
+# the user has agreed to that server (fetch_policy: "servers": "user"). With
+# whisper.cpp installed (pkg install whisper.cpp) it also takes voice input,
+# turned into text on this machine.
+whisper_dep = dependency('whisper', required : false)
+assistant_srcs = files(
+  'apps/Assistant.xapp/src/chat.cc',
+  'apps/Assistant.xapp/src/http.cc',
+  'apps/Assistant.xapp/src/servers.cc',
+  'apps/Assistant.xapp/src/store.cc',
+  'apps/Assistant.xapp/src/tools.cc',
+)
+executable('assistant',
+  ['apps/Assistant.xapp/src/main.cc'] + assistant_srcs +
+    (whisper_dep.found() ? ['apps/Assistant.xapp/src/voice.cc'] : []),
+  cpp_args            : whisper_dep.found() ? ['-DASSISTANT_VOICE'] : [],
+  include_directories : inc_root,
+  dependencies        : [freebsdx_ui_dep, curl_dep, whisper_dep],
+  install             : true,
+)
+if get_option('tests').allowed()
+  test('assistant json', executable('assistant_json_test',
+    'apps/Assistant.xapp/tests/json_test.cc'))
+  test('assistant chat', executable('assistant_chat_test',
+    ['apps/Assistant.xapp/tests/chat_test.cc'] + assistant_srcs,
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep, curl_dep]))
+endif
+
 # ── Tools & utilities ─────────────────────────────────────────────────────────
 executable('xpkg',
   ['tools/xpkg.cc', 'core/xshell/src/app_discovery.cc'],
