@@ -311,6 +311,12 @@ test('xsessiond smoke',
 # driver run in userspace (os/user: fake clock, plain pointers) under a
 # harness that routes real libdrm's ioctl()/read() to them.
 if gtest_dep.found()
+  # ASan has its own ioctl() and read(), so with it the harness's don't link:
+  # in a build with sanitizers these tests have the others, not ASan.
+  xdrm_options = []
+  if get_option('b_sanitize').contains('address')
+    xdrm_options += 'b_sanitize=' + (get_option('b_sanitize').contains('undefined') ? 'undefined' : 'none')
+  endif
   test('xdrm libdrm', executable('xdrm_libdrm_test',
     'kernel/xdrm/core/xdrm_atomic.c',
     'kernel/xdrm/core/xdrm_edid.c',
@@ -328,7 +334,8 @@ if gtest_dep.found()
     include_directories : include_directories('kernel/xdrm/include',
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   # The compositor's display code on xdrm_fb: frames copied to the screen.
   test('xdrm copy scanout', executable('copy_scanout_test',
@@ -350,7 +357,8 @@ if gtest_dep.found()
     include_directories : [inc_root, include_directories('kernel/xdrm/include',
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user')],
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   # Its watermark formulas, against numbers worked out by hand.
   test('xdrm intel watermarks', executable('xi_wm_test',
@@ -391,7 +399,8 @@ if gtest_dep.found()
     include_directories : include_directories('kernel/xdrm/include',
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   # Its render engine, on a simulated GPU (tests/xi_gpu_sim.c).
   test('xdrm intel gpu', executable('xi_gt_test',
@@ -416,7 +425,8 @@ if gtest_dep.found()
     include_directories : include_directories('kernel/xdrm/include',
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   # ...as programs use it: the i915 ioctls, through libdrm.
   test('xdrm intel gpu programs', executable('xi_gem_test',
@@ -448,7 +458,8 @@ if gtest_dep.found()
     include_directories : include_directories('kernel/xdrm/include',
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   test('xdrm sync', executable('xi_sync_test',
     'kernel/xdrm/core/xdrm_atomic.c',
@@ -479,7 +490,8 @@ if gtest_dep.found()
     include_directories : include_directories('kernel/xdrm/include',
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   # ...and as the installed Mesa's Vulkan driver does.
   test('xdrm intel mesa', executable('xi_mesa_test',
@@ -512,7 +524,8 @@ if gtest_dep.found()
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user'),
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
     export_dynamic      : true, # for Mesa to call
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   # The compositor's display code on xdrm_intel on that simulated display.
   test('xdrm intel desktop', executable('xi_desktop_test',
@@ -547,7 +560,8 @@ if gtest_dep.found()
       'kernel/xdrm/contrib', 'kernel/xdrm/core', 'kernel/xdrm/os/user',
       'kernel/xdrm/tests')],
     c_args              : ['-D_DEFAULT_SOURCE', '-Wno-pedantic'],
-    dependencies        : [gtest_dep, libdrm_dep]),
+    dependencies        : [gtest_dep, libdrm_dep],
+    override_options    : xdrm_options),
     suite : 'xdrm')
   test('xdrm intel readout', executable('xi_readout_test',
     'kernel/xdrm/drivers/intel/xi_readout.c',
