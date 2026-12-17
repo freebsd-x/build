@@ -660,6 +660,7 @@ xshell_panel_srcs = files(
   'core/xshell/src/shell_ring.cc',
   'core/xshell/src/shell_taskbar.cc',
   'core/xshell/src/shell_capture.cc',
+  'core/xshell/src/shell_sticks.cc',
 )
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
@@ -692,7 +693,7 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app','apps/Settings.xapp/src/main.cc'],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/zones.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       'apps/Files.xapp/src/main.cc'],
@@ -1166,6 +1167,16 @@ if gtest_dep.found()
       'core/xserver/src/safe_store.cc',
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # USB sticks and cards: which disks are, and what they're called
+  test('xserver stick_list',
+    executable('xserver_stick_list_test',
+      'core/xserver/tests/unit/stick_list_test.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep, thread_dep],
     ),
@@ -2001,6 +2012,16 @@ if gtest_dep.found()
       ['core/xshell/tests/shell_sandbox_test.cc',
        'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/app_discovery.cc'],
       include_directories : [inc_root, include_directories('core/xshell/include')],
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # Settings: the time zones, and finding one by its city
+  test('settings zones',
+    executable('settings_zones_test',
+      ['apps/Settings.xapp/tests/zones_test.cc', 'apps/Settings.xapp/src/zones.cc'],
+      include_directories : [inc_root, include_directories('apps/Settings.xapp/src')],
       dependencies        : [gtest_dep],
     ),
     suite : 'unit',
