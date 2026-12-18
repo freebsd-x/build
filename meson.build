@@ -69,6 +69,7 @@ endif
 
 libutil_dep    = cpp.find_library('util',    required : true)
 libpam_dep     = cpp.find_library('pam',     required : true)
+libcrypt_dep   = cpp.find_library('crypt',   required : true)   # (xsessiond's test accounts)
 libcrypto_dep  = cpp.find_library('crypto',  required : true)
 libarchive_dep = cpp.find_library('archive', required : true)
 libexecinfo_dep = cpp.find_library('execinfo', required : true)  # backtrace() for crash_handler
@@ -137,6 +138,10 @@ install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx'
 
 # Hangul to Hanja (from libhangul, BSD; its terms are at the top of the file).
 install_data('core/xserver/data/hanja.txt', install_dir : get_option('datadir') / 'freebsdx')
+# The pictures one can choose for an account (Settings > Accounts; sources in faces/src).
+install_data('core/xserver/data/faces/cat.png', 'core/xserver/data/faces/cup.png', 'core/xserver/data/faces/flower.png',
+             'core/xserver/data/faces/mountain.png', 'core/xserver/data/faces/rocket.png', 'core/xserver/data/faces/tree.png',
+             install_dir : get_option('datadir') / 'freebsdx' / 'faces')
 
 # The app bundles' manifests and icons (the shell's launcher, file types). The
 # bundles are separate repos under apps/, found at install time; their
@@ -200,7 +205,7 @@ freebsdx_ui_dep = declare_dependency(
 # xserver transport subset that xkit's public headers pull in (fd + socket +
 # message pool). Server-internal headers are deliberately NOT installed.
 sdk_incdir = get_option('includedir') / 'freebsdx'
-install_headers('include/shared/protocol.h', 'include/shared/logger.h',
+install_headers('include/shared/protocol.h', 'include/shared/logger.h', 'include/shared/icons.h',
                 subdir : 'freebsdx/shared')
 # protocol.h includes its parts (review #10).
 install_subdir('include/shared/protocol',      install_dir : sdk_incdir / 'shared')
@@ -241,6 +246,7 @@ executable('freebsdx',
     'core/xserver/src/compositor_input.cc',
     'core/xserver/src/compositor_clients.cc',
     'core/xserver/src/compositor_frames.cc',
+    'core/xserver/src/compositor_snap.cc',
   ),
   wayland_protocol_srcs,
   compiled_shaders,
@@ -287,7 +293,7 @@ endif
 xsessiond_exe = executable('xsessiond',
   ['core/xserver/daemons/xsessiond/xsessiond.cc'],
   include_directories : inc_root,
-  dependencies        : [libpam_dep],
+  dependencies        : [libpam_dep, libcrypt_dep],
   install             : true,
 )
 
@@ -305,10 +311,11 @@ test('xsessiond smoke',
     'core/xserver/src/xsessiond_client.cc',
     'core/xserver/src/xsessiond_device.cc',
     include_directories : inc_root,
+    dependencies        : [libcrypt_dep],
   ),
   args    : [xsessiond_exe],
   suite   : 'smoke',
-  timeout : 30,
+  timeout : 60,
 )
 
 # xdrm (kernel/xdrm) — FreeBSD-X's DRM framework. The kernel modules build
@@ -659,15 +666,19 @@ xshell_panel_srcs = files(
   'core/xshell/src/shell_print.cc',
   'core/xshell/src/shell_ring.cc',
   'core/xshell/src/shell_taskbar.cc',
+  'core/xshell/src/shell_snap.cc',
   'core/xshell/src/shell_capture.cc',
   'core/xshell/src/shell_sticks.cc',
+  'core/xshell/src/shell_emoji.cc',
+  'core/xshell/src/shell_widgets.cc',
 )
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
 executable('xshell',
   ['core/xshell/src/main.cc', 'core/xshell/src/shell_broadcast.cc', 'core/xshell/src/app_discovery.cc',
    'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/shell_notices.cc', 'core/xshell/src/shell_search.cc',
-   'apps/Calculator.xapp/src/maths.cc'] + xshell_panel_srcs,
+   'core/xshell/src/shell_start.cc', 'core/xshell/src/shell_quick.cc', 'core/xshell/src/shell_calendar.cc', 'core/xshell/src/shell_settings.cc',
+   'apps/Calculator.xapp/src/maths.cc', 'apps/Clock.xapp/src/zones.cc'] + xshell_panel_srcs,
   include_directories : [inc_root, include_directories('core/xshell/include')],
   dependencies        : [freebsdx_ui_dep, thread_dep],
   install             : true,
@@ -693,10 +704,10 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/zones.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/zones.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
-  ['files',       'apps/Files.xapp/src/main.cc'],
+  ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
   ['calendar',    'apps/Calendar.xapp/src/main.cc'],
   ['texteditor',  'apps/TextEditor.xapp/src/main.cc'],
   ['contacts',    'apps/Contacts.xapp/src/main.cc'],
@@ -704,6 +715,7 @@ foreach app : [
   ['archive',     'apps/Archive.xapp/src/main.cc'],
   ['colorpicker', 'apps/ColorPicker.xapp/src/main.cc'],
   ['clock',       ['apps/Clock.xapp/src/main.cc', 'apps/Clock.xapp/src/zones.cc']],
+  ['welcome',     'apps/Welcome.xapp/src/main.cc'],
   ['weather',     ['apps/Weather.xapp/src/main.cc', 'apps/Weather.xapp/src/report.cc']],
   ['diskmanager', 'apps/DiskManager.xapp/src/main.cc'],
   ['fontmanager', 'apps/FontManager.xapp/src/main.cc'],
@@ -741,6 +753,10 @@ if gtest_dep.found()
     'apps/Files.xapp/tests/files_view_test.cc',
     include_directories : inc_root,
     dependencies : [gtest_dep]))
+  test('desktop grid', executable('desktop_grid_test',
+    'apps/Files.xapp/tests/desktop_grid_test.cc',
+    include_directories : inc_root,
+    dependencies : [gtest_dep]))
   test('calculator', executable('calculator_test',
     'apps/Calculator.xapp/tests/maths_test.cc', 'apps/Calculator.xapp/src/maths.cc',
     dependencies : [gtest_dep]))
@@ -750,11 +766,15 @@ if gtest_dep.found()
   test('maps places', executable('places_test',
     'apps/Maps.xapp/tests/places_test.cc', 'apps/Maps.xapp/src/places.cc',
     dependencies : [gtest_dep]))
+  test('welcome flow', executable('welcome_flow_test',
+    'apps/Welcome.xapp/tests/flow_test.cc',
+    dependencies : [gtest_dep]))
   test('clock', executable('clock_test',
     'apps/Clock.xapp/tests/clock_test.cc', 'apps/Clock.xapp/src/zones.cc',
     dependencies : [gtest_dep]))
   test('weather report', executable('weather_report_test',
     'apps/Weather.xapp/tests/report_test.cc', 'apps/Weather.xapp/src/report.cc',
+    include_directories : inc_root,
     dependencies : [gtest_dep]))
   test('archive browse', executable('archive_browse_test',
     'apps/Archive.xapp/tests/browse_test.cc',
@@ -1066,6 +1086,7 @@ if gtest_dep.found()
   test('xserver window_stack',
     executable('xserver_window_stack_test',
       'core/xserver/tests/unit/window_stack_test.cc',
+      'core/xserver/src/motion_engine.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep, vulkan_dep],
     ),
@@ -1996,6 +2017,15 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  test('xshell widgets board',
+    executable('xshell_widgets_board_test',
+      'core/xshell/tests/widgets_board_test.cc',
+      include_directories : [inc_root, include_directories('core/xshell/src')],
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xshell windows',
     executable('xshell_windows_test',
       'core/xshell/tests/windows_test.cc',
@@ -2047,7 +2077,7 @@ if gtest_dep.found()
     executable('xshell_panels_smoke_test',
       ['core/xshell/tests/panels_smoke_test.cc',
        'core/xshell/tests/panels_test_stubs.cc',
-       'core/xshell/src/app_discovery.cc'] + xshell_panel_srcs,
+       'core/xshell/src/app_discovery.cc', 'apps/Clock.xapp/src/zones.cc'] + xshell_panel_srcs,
       include_directories : [inc_root,
         include_directories('core/xshell/src'),
         include_directories('core/xshell/include')],
@@ -2271,7 +2301,7 @@ if gtest_dep.found()
     'sdk/xrender/src/font_manager.cc',
     'sdk/xrender/src/image_decoder.cc',
     'sdk/xrender/src/svg_engine.cc',
-  )
+  ) + [xrender_icons]
 
   test('xserver offscreen_render',
     executable('xserver_offscreen_render_test',
