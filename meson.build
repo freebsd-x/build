@@ -896,6 +896,8 @@ executable('assistant',
 if get_option('tests').allowed()
   test('assistant json', executable('assistant_json_test',
     'apps/Assistant.xapp/tests/json_test.cc'))
+  test('assistant endpoint', executable('assistant_endpoint_test',
+    'apps/Assistant.xapp/tests/endpoint_test.cc'))
   test('assistant chat', executable('assistant_chat_test',
     ['apps/Assistant.xapp/tests/chat_test.cc'] + assistant_srcs,
     include_directories : inc_root,
