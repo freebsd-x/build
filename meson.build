@@ -880,6 +880,7 @@ executable('mail',
 whisper_dep = dependency('whisper', required : false)
 assistant_srcs = files(
   'apps/Assistant.xapp/src/chat.cc',
+  'apps/Assistant.xapp/src/chats.cc',
   'apps/Assistant.xapp/src/http.cc',
   'apps/Assistant.xapp/src/servers.cc',
   'apps/Assistant.xapp/src/store.cc',
