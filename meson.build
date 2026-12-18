@@ -851,6 +851,18 @@ executable('xcrash-collect', 'tools/crash_collect.cc',
 foreach tool : [
   ['freebsdx-diag-ui',  'tools/diag_ui.cc'],
   ['freebsdx-health',   'tools/runtime_health_check.cc'],
+  ['freebsdx-headless-capture','tools/headless_capture.cc'],
+]
+  executable(tool[0], tool[1],
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep],
+    install             : true,
+  )
+endforeach
+
+# Tests, not part of the desktop: built for the e2e "smoke-tools" scenario, which
+# runs every freebsdx-*-smoke in the build folder, and never installed.
+foreach tool : [
   ['freebsdx-monoaudio-smoke', 'tools/monoaudio_smoke.cc'],
   ['freebsdx-truetone-smoke',  'tools/truetone_smoke.cc'],
   ['freebsdx-optstorage-smoke','tools/optstorage_smoke.cc'],
@@ -862,12 +874,11 @@ foreach tool : [
   ['freebsdx-headless-input-smoke','tools/headless_input_smoke.cc'],
   ['freebsdx-headless-gui-smoke','tools/headless_gui_smoke.cc'],
   ['freebsdx-headless-widget-smoke','tools/headless_widget_smoke.cc'],
-  ['freebsdx-headless-capture','tools/headless_capture.cc'],
 ]
   executable(tool[0], tool[1],
     include_directories : inc_root,
     dependencies        : [freebsdx_ui_dep],
-    install             : true,
+    install             : false,
   )
 endforeach
 
