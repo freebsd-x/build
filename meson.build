@@ -1796,6 +1796,17 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # The pointer arrow: whole, white over its shadow, inside its picture
+  test('xserver cursor_arrow',
+    executable('xserver_cursor_arrow_test',
+      ['core/xserver/tests/unit/cursor_arrow_test.cc',
+       'core/xserver/src/cursor_glyphs.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # Do-Not-Disturb expiry math — pure logic
   test('xserver dnd_time',
     executable('xserver_dnd_time_test',
