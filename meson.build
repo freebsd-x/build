@@ -1287,6 +1287,16 @@ if gtest_dep.found()
   )
 
   # i18n Translator — message-catalog parse/lookup/locale logic
+  # The video surface's sound ring: what it writes plays once (no endless loop)
+  test('xkit clocked_ring',
+    executable('xkit_clocked_ring_test',
+      ['sdk/xkit/tests/unit/clocked_ring_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xkit translator',
     executable('xkit_translator_test',
       ['sdk/xkit/tests/unit/translator_test.cc',
