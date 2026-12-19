@@ -895,7 +895,7 @@ executable('mail',
 # the user has agreed to that server (fetch_policy: "servers": "user"). With
 # whisper.cpp installed (pkg install whisper.cpp) it also takes voice input,
 # turned into text on this machine.
-whisper_dep = dependency('whisper', required : false)
+whisper_dep = dependency('whisper', required : get_option('voice'))
 assistant_srcs = files(
   'apps/Assistant.xapp/src/chat.cc',
   'apps/Assistant.xapp/src/chats.cc',

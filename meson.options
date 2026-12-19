@@ -1,6 +1,12 @@
 # FreeBSD-X build options
 # Configure with: meson setup build -Doption=value
 
+option('voice',
+  type        : 'feature',
+  value       : 'auto',
+  description : 'Voice input in the Assistant (whisper.cpp): auto builds it when whisper.cpp is installed',
+)
+
 option('enable_xwayland',
   type        : 'boolean',
   value       : true,
