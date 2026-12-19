@@ -1226,7 +1226,9 @@ if gtest_dep.found()
   )
 
   # Phones (MTP) and cameras (PTP): told apart, named, and opened as a folder
-  test('xserver mtp', executable('xserver_mtp_test', 'core/xserver/tests/unit/mtp_test.cc',
+  test('xserver socket_claim', executable('xserver_socket_claim_test', 'core/xserver/tests/unit/socket_claim_test.cc',
+    include_directories : inc_root, dependencies : [gtest_dep]), suite : 'unit')
+test('xserver mtp', executable('xserver_mtp_test', 'core/xserver/tests/unit/mtp_test.cc',
     include_directories : inc_root, dependencies : [gtest_dep]), suite : 'unit')
 test('xserver usb_media',
     executable('xserver_usb_media_test',
