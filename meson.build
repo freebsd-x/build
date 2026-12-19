@@ -620,6 +620,15 @@ xarchive_exe = executable('xarchive',
   install             : true,
 )
 
+# Talks to a phone (MTP) or camera (PTP) for com.freebsdx.Sticks and Files, in a sandbox:
+# one for each that's open. Our own client, over the base system's libusb.
+xmtp_exe = executable('xmtp',
+  'core/xserver/daemons/xmtp/xmtp.cc',
+  include_directories : inc_root,
+  dependencies        : [cpp.find_library('usb', required : true)],
+  install             : true,
+)
+
 # Makes the video when the screen is recorded, in a sandbox: one for each recording.
 executable('xrecord',
   'core/xserver/daemons/xrecord/xrecord.cc',
@@ -1134,6 +1143,7 @@ if gtest_dep.found()
       'core/xserver/tests/unit/files_service_test.cc',
       'core/xserver/src/files_service.cc',
       'core/xserver/src/archive_ops.cc',
+      'core/xserver/src/media_ops.cc',
       'core/xserver/src/file_ops.cc',
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
@@ -1210,6 +1220,18 @@ if gtest_dep.found()
       'core/xserver/tests/unit/stick_list_test.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # Phones (MTP) and cameras (PTP): told apart, named, and opened as a folder
+  test('xserver mtp', executable('xserver_mtp_test', 'core/xserver/tests/unit/mtp_test.cc',
+    include_directories : inc_root, dependencies : [gtest_dep]), suite : 'unit')
+test('xserver usb_media',
+    executable('xserver_usb_media_test',
+      'core/xserver/tests/unit/usb_media_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
     ),
     suite : 'unit',
   )
