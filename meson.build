@@ -591,10 +591,11 @@ endif
 # (libbluetooth), discovery, names, the paired-device database; serves the
 # compositor on /var/run/xblued.sock. See core/xserver/docs/xblued-design.md.
 libbluetooth_dep = cpp.find_library('bluetooth', required : true)
+libnetgraph_dep = cpp.find_library('netgraph', required : true)   # (the voice sockets' wiring)
 xblued_exe = executable('xblued',
   ['core/xserver/daemons/xblued/xblued.cc'],
   include_directories : inc_root,
-  dependencies        : [libbluetooth_dep],
+  dependencies        : [libbluetooth_dep, libnetgraph_dep],
   install             : true,
 )
 
