@@ -1821,6 +1821,16 @@ test('xserver usb_media',
     suite : 'unit',
   )
 
+  test('xserver a2dp source',
+    executable('xserver_a2dp_source_test',
+      ['core/xserver/tests/unit/a2dp_source_test.cc', 'core/xserver/src/a2dp_source.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, dependency('threads')],
+    ),
+    suite   : 'unit',
+    timeout : 60,
+  )
+
   test('xserver desktop_update',
     executable('xserver_desktop_update_test',
       ['core/xserver/tests/unit/desktop_update_test.cc'],
