@@ -905,6 +905,7 @@ assistant_srcs = files(
   'apps/Assistant.xapp/src/chat.cc',
   'apps/Assistant.xapp/src/chats.cc',
   'apps/Assistant.xapp/src/http.cc',
+  'apps/Assistant.xapp/src/quick.cc',
   'apps/Assistant.xapp/src/servers.cc',
   'apps/Assistant.xapp/src/speech.cc',
   'apps/Assistant.xapp/src/store.cc',
@@ -925,6 +926,15 @@ if get_option('tests').allowed()
     'apps/Assistant.xapp/tests/endpoint_test.cc'))
   test('assistant chat', executable('assistant_chat_test',
     ['apps/Assistant.xapp/tests/chat_test.cc'] + assistant_srcs,
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep, curl_dep]))
+  # (not a test: what tests/eval/agent_eval.py sends, from this build)
+  executable('assistant_eval_request',
+    ['apps/Assistant.xapp/tests/eval/request.cc'] + assistant_srcs,
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep, curl_dep])
+  test('assistant quick', executable('assistant_quick_test',
+    ['apps/Assistant.xapp/tests/quick_test.cc'] + assistant_srcs,
     include_directories : inc_root,
     dependencies        : [freebsdx_ui_dep, curl_dep]))
   test('assistant speech', executable('assistant_speech_test',
