@@ -13,6 +13,9 @@ project('freebsdx', ['c', 'cpp'],
   default_options : ['warning_level=3', 'cpp_std=c++23', 'c_std=c11', 'buildtype=debugoptimized'],
 )
 
+# Tests' events stay out of the computer's /var/log/freebsdx.log (shared/event_log.h).
+add_test_setup('default', env : {'FBX_NO_SYSLOG' : '1'}, is_default : true)
+
 # ── External dependencies ──────────────────────────────────────────────────────
 libdrm_dep    = dependency('libdrm',          required : true)
 gbm_dep       = dependency('gbm',             required : true)
@@ -129,11 +132,11 @@ meson.add_install_script('sh', '-c',
 
 # The session commands: fbx-startx starts the desktop on a console, fbx-stopx
 # stops it, fbx-restartx starts it again with what is installed, fbx-hwreport
-# writes what's needed to know about the machine, xlogs reads the desktop's log.
+# writes what's needed to know about the machine, xlog reads the desktop's log.
 # (Not startx: xinit's owns /usr/local/bin/startx.)
 install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx',
              'core/xserver/session/fbx-restartx', 'core/xserver/session/fbx-hwreport',
-             'core/xserver/session/xlogs',
+             'core/xserver/session/xlog',
   install_dir  : get_option('bindir'),
   install_mode : 'rwxr-xr-x')
 
@@ -964,7 +967,7 @@ executable('freebsdx-verify',
 )
 
 # xlogd: the desktop's log, one per session with every line timed (fbx-startx
-# puts the compositor's output, and so what it starts, through it); xlogs reads it.
+# puts the compositor's output, and so what it starts, through it); xlog reads it.
 xlogd = executable('xlogd', 'core/xserver/session/xlogd.cc',
   include_directories : inc_root,
   install             : true,
@@ -1972,6 +1975,16 @@ test('xserver usb_media',
       'core/xserver/tests/unit/spawn_wifi_test.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep, thread_dep, libcrypto_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # The battery: FreeBSD's state bits, times, and nearly empty → sleep
+  test('xserver battery_policy',
+    executable('xserver_battery_policy_test',
+      'core/xserver/tests/unit/battery_policy_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
     ),
     suite : 'unit',
   )
