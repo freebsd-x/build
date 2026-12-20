@@ -1979,6 +1979,16 @@ test('xserver usb_media',
     suite : 'unit',
   )
 
+  # Touchpad swipes for the desktop: which way, steps through the apps, the desktop shown
+  test('xserver swipe_gesture',
+    executable('xserver_swipe_gesture_test',
+      'core/xserver/tests/unit/swipe_gesture_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   # The battery: FreeBSD's state bits, times, and nearly empty → sleep
   test('xserver battery_policy',
     executable('xserver_battery_policy_test',
