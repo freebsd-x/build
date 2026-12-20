@@ -2365,6 +2365,7 @@ if gtest_dep.found()
       'core/xserver/src/keymap_service.cc',
       'core/xserver/src/adblock_service.cc',
       'core/xserver/src/fetch_broker.cc',
+      'core/xserver/src/file_chooser_service.cc',   # (fetch_broker's downloads ask where)
       'core/xserver/src/location_service.cc',
       'core/xserver/src/kbd_backlight_service.cc',
       'core/xserver/src/energy_service.cc',
