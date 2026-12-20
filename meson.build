@@ -1812,6 +1812,15 @@ test('xserver usb_media',
     suite : 'unit',
   )
 
+  test('xserver a2dp',
+    executable('xserver_a2dp_test',
+      ['core/xserver/tests/unit/a2dp_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver desktop_update',
     executable('xserver_desktop_update_test',
       ['core/xserver/tests/unit/desktop_update_test.cc'],
