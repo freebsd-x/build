@@ -895,13 +895,15 @@ executable('mail',
 # service, or a model on this machine), over a socket the compositor opens once
 # the user has agreed to that server (fetch_policy: "servers": "user"). With
 # whisper.cpp installed (pkg install whisper.cpp) it also takes voice input,
-# turned into text on this machine.
+# turned into text on this machine. Its answers can be read aloud by a voice
+# helper on this machine (tools/freebsdx-voice, which runs Piper: not linked).
 whisper_dep = dependency('whisper', required : get_option('voice'))
 assistant_srcs = files(
   'apps/Assistant.xapp/src/chat.cc',
   'apps/Assistant.xapp/src/chats.cc',
   'apps/Assistant.xapp/src/http.cc',
   'apps/Assistant.xapp/src/servers.cc',
+  'apps/Assistant.xapp/src/speech.cc',
   'apps/Assistant.xapp/src/store.cc',
   'apps/Assistant.xapp/src/tools.cc',
 )
@@ -920,6 +922,10 @@ if get_option('tests').allowed()
     'apps/Assistant.xapp/tests/endpoint_test.cc'))
   test('assistant chat', executable('assistant_chat_test',
     ['apps/Assistant.xapp/tests/chat_test.cc'] + assistant_srcs,
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep, curl_dep]))
+  test('assistant speech', executable('assistant_speech_test',
+    ['apps/Assistant.xapp/tests/speech_test.cc'] + assistant_srcs,
     include_directories : inc_root,
     dependencies        : [freebsdx_ui_dep, curl_dep]))
 endif
