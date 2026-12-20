@@ -239,6 +239,7 @@ compositor_deps = [
   thread_dep, libpng_dep, libjpeg_dep, xkbcommon_dep,
   libpam_dep, libcrypto_dep, libarchive_dep, libutil_dep, libexecinfo_dep,
   cups_dep,
+  cpp.find_library('sdp'),   # (a headset's Hands-Free channel: bluetooth_audio.cc)
 ]
 
 # ── Compositor executable ──────────────────────────────────────────────────────
@@ -1844,6 +1845,26 @@ test('xserver usb_media',
   test('xserver a2dp source',
     executable('xserver_a2dp_source_test',
       ['core/xserver/tests/unit/a2dp_source_test.cc', 'core/xserver/src/a2dp_source.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, dependency('threads')],
+    ),
+    suite   : 'unit',
+    timeout : 60,
+  )
+
+  test('xserver hfp gateway',
+    executable('xserver_hfp_gateway_test',
+      ['core/xserver/tests/unit/hfp_gateway_test.cc', 'core/xserver/src/hfp_gateway.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, dependency('threads')],
+    ),
+    suite   : 'unit',
+    timeout : 60,
+  )
+
+  test('xserver mic input',
+    executable('xserver_mic_input_test',
+      ['core/xserver/tests/unit/mic_input_test.cc', 'core/xserver/src/mic_input.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep, dependency('threads')],
     ),
