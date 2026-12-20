@@ -2332,6 +2332,7 @@ if gtest_dep.found()
       'core/xserver/src/cursor_size_service.cc',
       'core/xserver/src/text_size_service.cc',
       'core/xserver/src/screen_timeout_service.cc',
+      'core/xserver/src/power_settings.cc',
       'core/xserver/src/pointer_service.cc',
       'core/xserver/src/color_filter_service.cc',
       'core/xserver/src/nightlight_service.cc',
