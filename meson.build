@@ -298,11 +298,16 @@ endif
 xsessiond_exe = executable('xsessiond',
   ['core/xserver/daemons/xsessiond/xsessiond.cc'],
   include_directories : inc_root,
-  dependencies        : [libpam_dep, libcrypt_dep],
+  dependencies        : [libpam_dep, libcrypt_dep, libutil_dep],   # (libutil: setusercontext)
   install             : true,
 )
 
 # What xsessiond runs to look for or install a new FreeBSD-X.
+# What xsessiond runs, as the person, for their desktop or the sign-in screen
+# (xsessiond_desktop="YES"; docs/xsessiond-design.md §17).
+install_data('core/xserver/session/freebsdx-session',
+  install_dir : get_option('libexecdir'), install_mode : 'r-xr-xr-x')
+
 install_data('core/xserver/daemons/xsessiond/freebsdx-update',
   install_dir : get_option('libexecdir'), install_mode : 'r-xr-xr-x')
 
@@ -1800,6 +1805,15 @@ test('xserver usb_media',
   test('xserver dns_resolver',
     executable('xserver_dns_resolver_test',
       ['core/xserver/tests/unit/dns_resolver_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  test('xserver xsessiond_desktop',
+    executable('xserver_xsessiond_desktop_test',
+      ['core/xserver/tests/unit/xsessiond_desktop_test.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
