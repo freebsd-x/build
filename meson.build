@@ -2265,6 +2265,16 @@ test('xserver usb_media',
     suite : 'unit',
   )
 
+  # What the launcher lists: only apps whose program can run
+  test('xshell app discovery',
+    executable('xshell_app_discovery_test',
+      ['core/xshell/tests/app_discovery_test.cc', 'core/xshell/src/app_discovery.cc'],
+      include_directories : [inc_root, include_directories('core/xshell/include')],
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # What the search window finds, and what it puts first
   test('xshell find',
     executable('xshell_find_test',
