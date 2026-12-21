@@ -1576,6 +1576,15 @@ test('xserver usb_media',
     suite : 'unit',
   )
 
+  test('xserver sleep_check',
+    executable('xserver_sleep_check_test',
+      ['core/xserver/tests/unit/sleep_check_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver peer_sandbox',
     executable('xserver_peer_sandbox_test',
       ['core/xserver/tests/unit/peer_sandbox_test.cc'],
