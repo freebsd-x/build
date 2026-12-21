@@ -768,12 +768,12 @@ executable('fbx-open', 'apps/Terminal.xapp/src/fbx_open.cc',
   include_directories : inc_root,
   install             : true,
 )
-executable('fbx-session', 'core/xserver/cli/fbx_session.cc',
+executable('xsession', 'core/xserver/cli/xsession.cc',
   include_directories : inc_root,
   install             : true,
 )
 # Developer screen capture (Settings > Developer access; xserver/dev_capture.h).
-executable('fbx-screenshot', 'core/xserver/cli/fbx_screenshot.cc',
+executable('xscreenshot', 'core/xserver/cli/xscreenshot.cc',
   include_directories : inc_root,
   install             : true,
 )
@@ -1147,7 +1147,7 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
-  # fbx-screenshot's permission (Settings > Developer access)
+  # xscreenshot's permission (Settings > Developer access)
   test('xserver dev_capture',
     executable('xserver_dev_capture_test',
       'core/xserver/tests/unit/dev_capture_test.cc',
