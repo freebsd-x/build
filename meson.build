@@ -2456,7 +2456,6 @@ if gtest_dep.found()
       'core/xserver/src/safe_store.cc',
       'core/xserver/src/lock_service_stub.cc',
       'core/xserver/src/battery_health_service.cc',
-      'core/xserver/src/audio_output_service.cc',
       'core/xserver/src/gpu_monitor_service.cc',
       'core/xserver/src/frame_perf_service.cc',
       'core/xserver/src/battery_drain_service.cc',
