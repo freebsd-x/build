@@ -142,6 +142,8 @@ install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx'
 
 # Hangul to Hanja (from libhangul, BSD; its terms are at the top of the file).
 install_data('core/xserver/data/hanja.txt', install_dir : get_option('datadir') / 'freebsdx')
+# The desktop's words in other languages (xkit's Translator; sdk/xkit/locale).
+install_data('sdk/xkit/locale/ko.lang', install_dir : get_option('datadir') / 'freebsdx' / 'locale')
 # The pictures one can choose for an account (Settings > Accounts; sources in faces/src).
 install_data('core/xserver/data/faces/cat.png', 'core/xserver/data/faces/cup.png', 'core/xserver/data/faces/flower.png',
              'core/xserver/data/faces/mountain.png', 'core/xserver/data/faces/rocket.png', 'core/xserver/data/faces/tree.png',
@@ -1406,10 +1408,12 @@ test('xserver usb_media',
   test('xkit translator',
     executable('xkit_translator_test',
       ['sdk/xkit/tests/unit/translator_test.cc',
-       'sdk/xkit/src/translator.cc'],
+       'sdk/xkit/src/translator.cc',
+       'sdk/xkit/src/local_time.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
+    env : {'FBX_XKIT_LOCALE_SRC': meson.project_source_root() / 'sdk/xkit/locale'},
     suite : 'unit',
   )
 
