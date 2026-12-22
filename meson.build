@@ -687,6 +687,7 @@ xshell_panel_srcs = files(
   'core/xshell/src/shell_panels_desktop.cc',
   'core/xshell/src/shell_print.cc',
   'core/xshell/src/shell_ring.cc',
+  'core/xshell/src/shell_secure.cc',
   'core/xshell/src/shell_taskbar.cc',
   'core/xshell/src/shell_vkb.cc',
   'core/xshell/src/shell_file_chooser.cc',
