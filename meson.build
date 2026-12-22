@@ -243,7 +243,7 @@ compositor_deps = [
 ]
 
 # ── Compositor executable ──────────────────────────────────────────────────────
-executable('freebsdx',
+freebsdx_exe = executable('freebsdx',
   compositor_core_srcs + xbus_service_srcs + files(
     'core/xserver/src/main.cc',
     # main()'s event loop, in parts (compositor_loop.h).
@@ -701,7 +701,7 @@ xshell_panel_srcs = files(
 )
 
 # ── Desktop shell ──────────────────────────────────────────────────────────────
-executable('xshell',
+xshell_exe = executable('xshell',
   ['core/xshell/src/main.cc', 'core/xshell/src/shell_broadcast.cc', 'core/xshell/src/app_discovery.cc',
    'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/shell_notices.cc', 'core/xshell/src/shell_search.cc',
    'core/xshell/src/shell_start.cc', 'core/xshell/src/shell_quick.cc', 'core/xshell/src/shell_calendar.cc', 'core/xshell/src/shell_settings.cc',
@@ -711,6 +711,20 @@ executable('xshell',
   include_directories : [inc_root, include_directories('core/xshell/include')],
   dependencies        : [freebsdx_ui_dep, thread_dep],
   install             : true,
+)
+
+# Start to a drawn taskbar, as after logging in (the compositor starts the shell):
+# under a second (FBX_START_LIMIT_MS for another limit), the middle of three
+# headless starts. Needs Vulkan, a GPU's or Mesa's lavapipe (mesa-dri). Its own
+# suite, so CI can run it apart while its machine's times are learnt.
+test('startup time',
+  find_program('python3'),
+  args    : [files('scripts/headless-e2e.py'), 'startup-time'],
+  env     : {'FBX_OUT': meson.project_build_root()},
+  depends : [freebsdx_exe, xshell_exe],
+  suite   : 'startup',
+  timeout : 180,
+  is_parallel : false,
 )
 
 # ── Applications — standard (freebsdx_ui_dep only) ───────────────────────────
