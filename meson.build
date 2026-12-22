@@ -926,6 +926,7 @@ assistant_srcs = files(
   'apps/Assistant.xapp/src/chat.cc',
   'apps/Assistant.xapp/src/chats.cc',
   'apps/Assistant.xapp/src/http.cc',
+  'apps/Assistant.xapp/src/memory.cc',
   'apps/Assistant.xapp/src/quick.cc',
   'apps/Assistant.xapp/src/servers.cc',
   'apps/Assistant.xapp/src/speech.cc',
@@ -956,6 +957,10 @@ if get_option('tests').allowed()
     dependencies        : [freebsdx_ui_dep, curl_dep])
   test('assistant quick', executable('assistant_quick_test',
     ['apps/Assistant.xapp/tests/quick_test.cc'] + assistant_srcs,
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep, curl_dep]))
+  test('assistant memory', executable('assistant_memory_test',
+    ['apps/Assistant.xapp/tests/memory_test.cc'] + assistant_srcs,
     include_directories : inc_root,
     dependencies        : [freebsdx_ui_dep, curl_dep]))
   test('assistant speech', executable('assistant_speech_test',
