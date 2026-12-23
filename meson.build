@@ -144,6 +144,10 @@ install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx'
 install_data('core/xserver/data/hanja.txt', install_dir : get_option('datadir') / 'freebsdx')
 # The desktop's words in other languages (xkit's Translator; sdk/xkit/locale).
 install_data('sdk/xkit/locale/ko.lang', install_dir : get_option('datadir') / 'freebsdx' / 'locale')
+# Korean text without the ko-nanum-gothic package: NanumGothic (SIL OFL 1.1), used only
+# when the system has no font with Hangul (sdk/xrender/fonts/README.md).
+install_data('sdk/xrender/fonts/NanumGothic.ttf', 'sdk/xrender/fonts/NanumGothicBold.ttf',
+             'sdk/xrender/fonts/OFL.txt', install_dir : get_option('datadir') / 'freebsdx' / 'fonts')
 # The pictures one can choose for an account (Settings > Accounts; sources in faces/src).
 install_data('core/xserver/data/faces/cat.png', 'core/xserver/data/faces/cup.png', 'core/xserver/data/faces/flower.png',
              'core/xserver/data/faces/mountain.png', 'core/xserver/data/faces/rocket.png', 'core/xserver/data/faces/tree.png',
