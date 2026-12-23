@@ -2085,6 +2085,14 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # Every word the desktop asks tr()/trf() for is in the Korean catalog: none
+  # shows in English on a Korean desktop.
+  test('xkit translations lint',
+    find_program('python3'),
+    args  : [files('scripts/lint-translations.py'), meson.project_source_root()],
+    suite : 'unit',
+  )
+
   # Shell-free spawning + Wi-Fi join commands (PSK vs the 802.11i vectors)
   test('xserver spawn_wifi',
     executable('xserver_spawn_wifi_test',
