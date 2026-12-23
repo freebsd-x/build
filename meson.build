@@ -1435,10 +1435,12 @@ test('xserver app_data',
   test('xkit a11y_phrasing',
     executable('xkit_a11y_phrasing_test',
       ['sdk/xkit/tests/unit/a11y_phrasing_test.cc',
-       'sdk/xkit/src/a11y_phrasing.cc'],
+       'sdk/xkit/src/a11y_phrasing.cc',
+       'sdk/xkit/src/translator.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
     ),
+    env : {'FBX_XKIT_LOCALE_SRC': meson.project_source_root() / 'sdk/xkit/locale'},
     suite : 'unit',
   )
 
@@ -2441,6 +2443,7 @@ if gtest_dep.found()
   test('xserver service_roundtrip',
     executable('xserver_service_roundtrip_test',
       'core/xserver/tests/smoke/service_roundtrip_test.cc',
+      'sdk/xkit/src/translator.cc',   # (the compositor's own words)
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
       'core/xserver/src/net_conn.cc',
