@@ -1904,6 +1904,15 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  test('xserver avrcp',
+    executable('xserver_avrcp_test',
+      ['core/xserver/tests/unit/avrcp_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver a2dp source',
     executable('xserver_a2dp_source_test',
       ['core/xserver/tests/unit/a2dp_source_test.cc', 'core/xserver/src/a2dp_source.cc'],
