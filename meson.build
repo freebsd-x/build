@@ -2108,6 +2108,14 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # Typed colours, text sizes and corner radii in the apps and the shell may only go
+  # down (scripts/design-counts.txt): new code takes the theme's (sdk/xkit/docs/DESIGN.md).
+  test('design lint',
+    find_program('python3'),
+    args  : [files('scripts/lint-design.py'), meson.project_source_root()],
+    suite : 'unit',
+  )
+
   # Shell-free spawning + Wi-Fi join commands (PSK vs the 802.11i vectors)
   test('xserver spawn_wifi',
     executable('xserver_spawn_wifi_test',
