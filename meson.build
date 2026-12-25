@@ -53,7 +53,7 @@ add_project_arguments(
     '-Wno-missing-designated-field-initializers',
     '-Wno-c99-extensions',
     '-Wno-missing-field-initializers',
-    # wlroots C headers use `namespace` as a struct field; wayland_bridge.cc
+    # wlroots C headers use `namespace` as a struct field; the bridge's bridge_common.h
     # #defines it away to include them from C++ — an intentional, isolated hack.
     '-Wno-keyword-macro',
   ]),
@@ -716,6 +716,14 @@ subdir('core/wayland-bridge/build_common')
 executable('xwayland-bridge',
   ['core/wayland-bridge/src/main.cc',
    'core/wayland-bridge/src/wayland_bridge.cc',
+   'core/wayland-bridge/src/bridge_data_device.cc',
+   'core/wayland-bridge/src/bridge_dmabuf.cc',
+   'core/wayland-bridge/src/bridge_input.cc',
+   'core/wayland-bridge/src/bridge_layer_shell.cc',
+   'core/wayland-bridge/src/bridge_output.cc',
+   'core/wayland-bridge/src/bridge_session.cc',
+   'core/wayland-bridge/src/bridge_surface.cc',
+   'core/wayland-bridge/src/bridge_xdg_shell.cc',
    'core/wayland-bridge/src/clipboard.cc',
    'core/wayland-bridge/src/xwayland_manager.cc',
    'core/xserver/src/ipc_socket.cc',
