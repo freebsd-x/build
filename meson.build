@@ -655,6 +655,33 @@ xmtp_exe = executable('xmtp',
   install             : true,
 )
 
+# XTFS's tools (kernel/xtfs, its own MIT file system for sticks): xsessiond formats with the first;
+# the driver, xtfs.ko, is in the freebsd-x-kmod package. (A tree without that repo builds without
+# them; mkpkg.sh doesn't package one.)
+xtfs_src = 'kernel/xtfs'
+if import('fs').is_file(xtfs_src / 'lib/xtfs.h')
+  xtfs_lib = [xtfs_src / 'lib/map.c', xtfs_src / 'lib/node.c', xtfs_src / 'lib/dir.c',
+              xtfs_src / 'lib/volume.c', xtfs_src / 'lib/check.c', xtfs_src / 'tools/disk.c']
+  foreach tool, own : {
+    'newfs_xtfs' : ['tools/newfs_xtfs.c'],
+    'fsck_xtfs'  : ['tools/fsck_xtfs.c'],
+    'mount_xtfs' : ['tools/mount_xtfs.c', 'tools/serve.c'],
+  }
+    own_src = []
+    foreach f : own
+      own_src += xtfs_src / f
+    endforeach
+    executable(tool, own_src + xtfs_lib,
+      c_args       : ['-D__BSD_VISIBLE=1'],
+      dependencies : [cpp.find_library('util', required : true)],
+      install      : true,
+      install_dir  : get_option('sbindir'),
+    )
+  endforeach
+else
+  warning('kernel/xtfs is not here: no XTFS tools')
+endif
+
 # Makes the video when the screen is recorded, in a sandbox: one for each recording.
 executable('xrecord',
   'core/xserver/daemons/xrecord/xrecord.cc',
