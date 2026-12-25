@@ -121,6 +121,8 @@ compiled_shaders = [
     'sdk/xkit/shaders/ui_text.frag',
     'sdk/xkit/shaders/ui_glyphs.vert',
     'sdk/xkit/shaders/ui_glyphs.frag',
+    'sdk/xkit/shaders/ui_image_plain.frag',
+    'sdk/xkit/shaders/ui_solid_plain.frag',
   ]),
 ]
 
