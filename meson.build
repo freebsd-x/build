@@ -317,6 +317,15 @@ install_data('core/xserver/session/freebsdx-session',
 install_data('core/xserver/daemons/xsessiond/freebsdx-update',
   install_dir : get_option('libexecdir'), install_mode : 'r-xr-xr-x')
 
+# What it runs, on the live stick only, to put FreeBSD-X on a disk (the installer app's
+# root part).
+executable('xinstalld', 'core/xserver/daemons/xinstalld/xinstalld.cc',
+  include_directories : inc_root,
+  dependencies        : [cpp.find_library('geom', required : true)],
+  install             : true,
+  install_dir         : get_option('libexecdir'),
+)
+
 # Smoke test: spawn the real xsessiond on a scratch socket and drive the real
 # client (protocol, single-process concurrency, auth/session gating, device
 # SCM_RIGHTS brokering). Plain exit-code test (no gtest). Positive PAM is the
@@ -766,6 +775,7 @@ foreach app : [
   ['colorpicker', 'apps/ColorPicker.xapp/src/main.cc'],
   ['clock',       ['apps/Clock.xapp/src/main.cc', 'apps/Clock.xapp/src/zones.cc']],
   ['welcome',     'apps/Welcome.xapp/src/main.cc'],
+  ['installer',   ['apps/Installer.xapp/src/main.cc', 'apps/Installer.xapp/src/service.cc', 'apps/Settings.xapp/src/zones.cc']],
   ['weather',     ['apps/Weather.xapp/src/main.cc', 'apps/Weather.xapp/src/report.cc']],
   ['diskmanager', 'apps/DiskManager.xapp/src/main.cc'],
   ['fontmanager', 'apps/FontManager.xapp/src/main.cc'],
@@ -773,7 +783,7 @@ foreach app : [
 ]
   executable(app[0], app[1],
     include_directories : inc_root,
-    dependencies        : [freebsdx_ui_dep],
+    dependencies        : [freebsdx_ui_dep, libcrypt_dep],   # (the installer's password hash)
     install             : true,
   )
 endforeach
@@ -818,6 +828,9 @@ if gtest_dep.found()
     dependencies : [gtest_dep]))
   test('welcome flow', executable('welcome_flow_test',
     'apps/Welcome.xapp/tests/flow_test.cc',
+    dependencies : [gtest_dep]))
+  test('installer flow', executable('installer_flow_test',
+    'apps/Installer.xapp/tests/flow_test.cc',
     dependencies : [gtest_dep]))
   test('clock', executable('clock_test',
     'apps/Clock.xapp/tests/clock_test.cc', 'apps/Clock.xapp/src/zones.cc',
@@ -1978,6 +1991,17 @@ test('xserver app_data',
     ),
     suite : 'unit',
   )
+
+  foreach t : ['install_plan', 'install_run']
+    test('xserver ' + t,
+      executable('xserver_' + t + '_test',
+        ['core/xserver/tests/unit/' + t + '_test.cc'],
+        include_directories : inc_root,
+        dependencies        : [gtest_dep],
+      ),
+      suite : 'unit',
+    )
+  endforeach
 
   test('xserver priv_ops',
     executable('xserver_priv_ops_test',
