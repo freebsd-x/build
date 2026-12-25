@@ -1279,6 +1279,15 @@ if gtest_dep.found()
     ),
     suite : 'unit',
   )
+  # The one window the Assistant may look at, and what's done to its picture
+  test('xserver assistant look',
+    executable('xserver_assistant_look_test',
+      'core/xserver/tests/unit/assistant_look_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
   # …and their services: what's saved, read of earlier files, and when reminders come
   test('xserver own_data',
     executable('xserver_own_data_test',
