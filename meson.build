@@ -334,6 +334,13 @@ executable('xinstalld', 'core/xserver/daemons/xinstalld/xinstalld.cc',
   install             : true,
   install_dir         : get_option('libexecdir'),
 )
+# And on the recovery partition only, to mend the installed system (the Recovery app's).
+executable('xrecoverd', 'core/xserver/daemons/xrecoverd/xrecoverd.cc',
+  include_directories : inc_root,
+  dependencies        : [libcrypt_dep],
+  install             : true,
+  install_dir         : get_option('libexecdir'),
+)
 
 # Smoke test: spawn the real xsessiond on a scratch socket and drive the real
 # client (protocol, single-process concurrency, auth/session gating, device
@@ -820,6 +827,7 @@ foreach app : [
   ['clock',       ['apps/Clock.xapp/src/main.cc', 'apps/Clock.xapp/src/zones.cc']],
   ['welcome',     'apps/Welcome.xapp/src/main.cc'],
   ['installer',   ['apps/Installer.xapp/src/main.cc', 'apps/Installer.xapp/src/service.cc', 'apps/Settings.xapp/src/zones.cc']],
+  ['recovery',    ['apps/Recovery.xapp/src/main.cc', 'apps/Recovery.xapp/src/service.cc']],
   ['weather',     ['apps/Weather.xapp/src/main.cc', 'apps/Weather.xapp/src/report.cc']],
   ['diskmanager', 'apps/DiskManager.xapp/src/main.cc'],
   ['fontmanager', 'apps/FontManager.xapp/src/main.cc'],
@@ -875,6 +883,9 @@ if gtest_dep.found()
     dependencies : [gtest_dep]))
   test('installer flow', executable('installer_flow_test',
     'apps/Installer.xapp/tests/flow_test.cc',
+    dependencies : [gtest_dep]))
+  test('recovery flow', executable('recovery_flow_test',
+    'apps/Recovery.xapp/tests/flow_test.cc',
     dependencies : [gtest_dep]))
   test('clock', executable('clock_test',
     'apps/Clock.xapp/tests/clock_test.cc', 'apps/Clock.xapp/src/zones.cc',
@@ -2045,7 +2056,7 @@ test('xserver app_data',
     suite : 'unit',
   )
 
-  foreach t : ['install_plan', 'install_run']
+  foreach t : ['install_plan', 'install_run', 'recovery_plan']
     test('xserver ' + t,
       executable('xserver_' + t + '_test',
         ['core/xserver/tests/unit/' + t + '_test.cc'],
