@@ -182,6 +182,11 @@ inc_root = include_directories(
 subdir('sdk/xrender')
 subdir('sdk/xkit')
 subdir('sdk/xweb')
+# The 3D engine (a tree without that repo builds without it).
+have_x3d = import('fs').is_file('sdk/x3d/meson.build')
+if have_x3d
+  subdir('sdk/x3d')
+endif
 
 # ── SDK shared library (libfreebsdx-ui) ───────────────────────────────────────
 # Bundles libxrender + libxkit into a single shared library that all apps link.
