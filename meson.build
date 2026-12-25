@@ -904,6 +904,15 @@ if gtest_dep.found()
 endif
 
 # ── Applications — with extra dependencies ────────────────────────────────────
+if have_x3d and import('fs').is_file('apps/Scene3D.xapp/src/main.cc')
+  executable('scene3d',
+    'apps/Scene3D.xapp/src/main.cc', 'apps/Scene3D.xapp/src/scenes.cc',
+    include_directories : inc_root,
+    dependencies        : [x3d_view_dep, freebsdx_ui_dep],
+    install             : true,
+  )
+endif
+
 executable('gpudemo',
   'apps/GpuDemo.xapp/src/main.cc',
   include_directories : inc_root,
