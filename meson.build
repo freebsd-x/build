@@ -1018,7 +1018,7 @@ assistant_srcs = files(
   'apps/Assistant.xapp/src/tools.cc',
 )
 executable('assistant',
-  ['apps/Assistant.xapp/src/main.cc'] + assistant_srcs +
+  ['apps/Assistant.xapp/src/main.cc', 'apps/Assistant.xapp/src/settings_panel.cc'] + assistant_srcs +
     (whisper_dep.found() ? ['apps/Assistant.xapp/src/voice.cc'] : []),
   cpp_args            : whisper_dep.found() ? ['-DASSISTANT_VOICE'] : [],
   include_directories : inc_root,
