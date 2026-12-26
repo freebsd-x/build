@@ -821,7 +821,7 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
@@ -2428,6 +2428,16 @@ test('xserver app_data',
       ['core/xshell/tests/shell_sandbox_test.cc',
        'core/xshell/src/shell_sandbox.cc', 'core/xshell/src/app_discovery.cc'],
       include_directories : [inc_root, include_directories('core/xshell/include')],
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # Settings: the installed packages' licences, read from their folders
+  test('settings licences',
+    executable('settings_licences_test',
+      ['apps/Settings.xapp/tests/licence_list_test.cc', 'apps/Settings.xapp/src/licence_list.cc'],
+      include_directories : [inc_root, include_directories('apps/Settings.xapp/src')],
       dependencies        : [gtest_dep],
     ),
     suite : 'unit',
