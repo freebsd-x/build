@@ -193,14 +193,14 @@ if have_x3d
   subdir('sdk/x3d')
 endif
 
-# ── SDK shared library (libfreebsdx-ui) ───────────────────────────────────────
+# ── SDK shared library (libfbx-ui) ───────────────────────────────────────
 # Bundles libxrender + libx2d + libxkit into a single shared library that all apps link.
-libfreebsdx_ui = shared_library('freebsdx-ui',
+libfreebsdx_ui = shared_library('fbx-ui',
   # crash_handler comes in via link_whole libxkit; libexecinfo below satisfies
   # its backtrace() at the final .so link.
   link_whole   : [libxrender, libx2d, libxkit],
   # ABI versioning: full version tracks the project; soversion is the major only.
-  # Emits libfreebsdx-ui.so.2 (SONAME) -> .so.1.0.0. Bump soversion on any
+  # Emits libfbx-ui.so.2 (SONAME) -> .so.1.0.0. Bump soversion on any
   # ABI-breaking change so old app binaries fail to load loudly (see docs/ABI.md).
   version      : meson.project_version(),
   soversion    : '2',
@@ -228,7 +228,7 @@ install_data('build/LICENSE', 'build/licenses/third-party.txt',
 
 # ── Installable app SDK: headers + pkg-config (A2) ────────────────────────────
 # Turns the in-tree library into something an out-of-tree .xapp can build against
-# with `dependency('freebsdx-ui')`. Public surface = the app-facing header trees
+# with `dependency('fbx-ui')`. Public surface = the app-facing header trees
 # under one root, <includedir>/freebsdx: shared/, xkit/, xrender/, plus the small
 # xserver transport subset that xkit's public headers pull in (fd + socket +
 # message pool). Server-internal headers are deliberately NOT installed.
@@ -247,8 +247,8 @@ install_headers('core/xserver/include/xserver/unique_fd.h',
 
 import('pkgconfig').generate(
   libfreebsdx_ui,
-  name        : 'freebsdx-ui',
-  filebase    : 'freebsdx-ui',
+  name        : 'fbx-ui',
+  filebase    : 'fbx-ui',
   description : 'FreeBSD-X application SDK (xkit UI toolkit + xrender engine)',
   version     : meson.project_version(),
   subdirs     : ['freebsdx'],
@@ -808,7 +808,7 @@ test('startup time',
 # ── Applications — standard (freebsdx_ui_dep only) ───────────────────────────
 # Our web engine's viewer, alone and as the Browser app, which builds it in and adds
 # Chromium for what it can't do yet. Both take the measurer's source, as xrender is in
-# libfreebsdx-ui here and must exist only once.
+# libfbx-ui here and must exist only once.
 executable('xwebview',
   'sdk/xweb/tools/xweb_view.cc', 'sdk/xweb/src/text_measurer.cc',
   include_directories : inc_root,
