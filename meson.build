@@ -173,6 +173,7 @@ inc_root = include_directories(
   'include',
   'core/xserver/include',
   'sdk/xrender/include',
+  'sdk/x2d/include',
   'sdk/xkit/include',
   'core/wayland-bridge/include',
 )
@@ -180,8 +181,10 @@ inc_root = include_directories(
 # ── SDK subcomponents ─────────────────────────────────────────────────────────
 # Each subdir declares a static library and a *_dep variable for use below.
 #   sdk/xrender → libxrender, xrender_dep
-#   sdk/xkit    → libxkit,   xkit_dep   (depends on xrender_dep)
+#   sdk/x2d     → libx2d,    x2d_dep    (the 2D canvas; depends on xrender_dep)
+#   sdk/xkit    → libxkit,   xkit_dep   (depends on xrender_dep and libx2d)
 subdir('sdk/xrender')
+subdir('sdk/x2d')
 subdir('sdk/xkit')
 subdir('sdk/xweb')
 # The 3D engine (a tree without that repo builds without it).
@@ -191,11 +194,11 @@ if have_x3d
 endif
 
 # ── SDK shared library (libfreebsdx-ui) ───────────────────────────────────────
-# Bundles libxrender + libxkit into a single shared library that all apps link.
+# Bundles libxrender + libx2d + libxkit into a single shared library that all apps link.
 libfreebsdx_ui = shared_library('freebsdx-ui',
   # crash_handler comes in via link_whole libxkit; libexecinfo below satisfies
   # its backtrace() at the final .so link.
-  link_whole   : [libxrender, libxkit],
+  link_whole   : [libxrender, libx2d, libxkit],
   # ABI versioning: full version tracks the project; soversion is the major only.
   # Emits libfreebsdx-ui.so.2 (SONAME) -> .so.1.0.0. Bump soversion on any
   # ABI-breaking change so old app binaries fail to load loudly (see docs/ABI.md).
@@ -235,6 +238,7 @@ install_headers('include/shared/protocol.h', 'include/shared/logger.h', 'include
 # protocol.h includes its parts (review #10).
 install_subdir('include/shared/protocol',      install_dir : sdk_incdir / 'shared')
 install_subdir('sdk/xkit/include/xkit',       install_dir : sdk_incdir)
+install_subdir('sdk/x2d/include/x2d',         install_dir : sdk_incdir)
 install_subdir('sdk/xrender/include/xrender',  install_dir : sdk_incdir)
 install_headers('core/xserver/include/xserver/unique_fd.h',
                 'core/xserver/include/xserver/ipc_socket.h',
