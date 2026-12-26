@@ -217,6 +217,12 @@ freebsdx_ui_dep = declare_dependency(
   ] + ffmpeg_deps,
 )
 
+# ── Licence texts ─────────────────────────────────────────────────────────────
+# MIT and BSD ask for the notice in every copy. third-party.txt has those of what others made: a new
+# Wayland protocol, list or header of somebody else's goes in there too.
+install_data('build/LICENSE', 'build/licenses/third-party.txt',
+             install_dir : get_option('datadir') / 'freebsdx' / 'licenses')
+
 # ── Installable app SDK: headers + pkg-config (A2) ────────────────────────────
 # Turns the in-tree library into something an out-of-tree .xapp can build against
 # with `dependency('freebsdx-ui')`. Public surface = the app-facing header trees
@@ -681,6 +687,7 @@ if import('fs').is_file(xtfs_src / 'lib/xtfs.h')
   foreach tool, own : {
     'newfs_xtfs' : ['tools/newfs_xtfs.c'],
     'fsck_xtfs'  : ['tools/fsck_xtfs.c'],
+    'label_xtfs' : ['tools/label_xtfs.c'],
     'mount_xtfs' : ['tools/mount_xtfs.c', 'tools/serve.c'],
   }
     own_src = []
@@ -2056,7 +2063,7 @@ test('xserver app_data',
     suite : 'unit',
   )
 
-  foreach t : ['install_plan', 'install_run', 'recovery_plan']
+  foreach t : ['install_plan', 'install_run', 'recovery_plan', 'aside']
     test('xserver ' + t,
       executable('xserver_' + t + '_test',
         ['core/xserver/tests/unit/' + t + '_test.cc'],
