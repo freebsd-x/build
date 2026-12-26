@@ -1377,6 +1377,7 @@ if gtest_dep.found()
     executable('xserver_print_service_test',
       'core/xserver/tests/unit/print_service_test.cc',
       'core/xserver/src/print_service.cc',
+      'sdk/xkit/src/translator.cc',   # (its notices, in the desktop's language)
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
       include_directories : inc_root,
@@ -1417,6 +1418,7 @@ if gtest_dep.found()
   test('xserver own_data',
     executable('xserver_own_data_test',
       'core/xserver/tests/unit/own_data_test.cc',
+      'sdk/xkit/src/translator.cc',   # (the reminders, in the desktop's language)
       'core/xserver/src/calendar_service.cc',
       'core/xserver/src/contacts_service.cc',
       'core/xserver/src/notes_service.cc',
