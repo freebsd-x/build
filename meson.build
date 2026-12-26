@@ -194,11 +194,11 @@ if have_x3d
 endif
 
 # ── SDK shared library (libfbx-ui) ───────────────────────────────────────
-# Bundles libxrender + libx2d + libxkit into a single shared library that all apps link.
+# Bundles libxrender + libx2d (and its graphics-card half) + libxkit into a single shared library that all apps link.
 libfreebsdx_ui = shared_library('fbx-ui',
   # crash_handler comes in via link_whole libxkit; libexecinfo below satisfies
   # its backtrace() at the final .so link.
-  link_whole   : [libxrender, libx2d, libxkit],
+  link_whole   : [libxrender, libx2d, libx2d_gpu, libxkit],
   # ABI versioning: full version tracks the project; soversion is the major only.
   # Emits libfbx-ui.so.2 (SONAME) -> .so.1.0.0. Bump soversion on any
   # ABI-breaking change so old app binaries fail to load loudly (see docs/ABI.md).
