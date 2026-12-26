@@ -233,7 +233,10 @@ install_data('build/LICENSE', 'build/licenses/third-party.txt',
 # xserver transport subset that xkit's public headers pull in (fd + socket +
 # message pool). Server-internal headers are deliberately NOT installed.
 sdk_incdir = get_option('includedir') / 'freebsdx'
+# (aside, app_data, personal_data and shared_text: small ones of their own that an app may use too,
+# as the Assistant does, which is also built on its own against what's installed here.)
 install_headers('include/shared/protocol.h', 'include/shared/logger.h', 'include/shared/icons.h',
+                'include/shared/aside.h', 'include/shared/app_data.h', 'include/shared/personal_data.h',
                 subdir : 'freebsdx/shared')
 # protocol.h includes its parts (review #10).
 install_subdir('include/shared/protocol',      install_dir : sdk_incdir / 'shared')
@@ -243,6 +246,7 @@ install_subdir('sdk/xrender/include/xrender',  install_dir : sdk_incdir)
 install_headers('core/xserver/include/xserver/unique_fd.h',
                 'core/xserver/include/xserver/ipc_socket.h',
                 'core/xserver/include/xserver/xbus_message_pool.h',
+                'core/xserver/include/xserver/shared_text.h',
                 subdir : 'freebsdx/xserver')
 
 import('pkgconfig').generate(
