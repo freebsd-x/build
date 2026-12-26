@@ -1327,6 +1327,19 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
+  # ... and phones and cameras, with a made-up one
+  test('xserver media_ops',
+    executable('xserver_media_ops_test',
+      'core/xserver/tests/unit/media_ops_test.cc',
+      'core/xserver/src/media_ops.cc',
+      'core/xserver/src/file_ops.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    env   : {'XMTP' : xmtp_exe.full_path()},
+    depends : xmtp_exe,
+    suite : 'unit',
+  )
   # ... as the app asks for it
   test('xserver files_service',
     executable('xserver_files_service_test',
