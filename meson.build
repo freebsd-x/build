@@ -33,13 +33,16 @@ libpng_dep    = dependency('libpng16',        required : true)
 libjpeg_dep   = dependency('libjpeg',         required : true)
 thread_dep    = dependency('threads')
 xkbcommon_dep = dependency('xkbcommon',       required : true)
-poppler_cpp_dep = dependency('poppler-cpp',   required : true)
-# (the contents pages of a PDF aren't in poppler-cpp)
-poppler_dep     = dependency('poppler',       required : true)
 cups_dep      = dependency('cups',            required : true)
 curl_dep      = dependency('libcurl',         required : true)
 
 cpp = meson.get_compiler('cpp')
+
+# (pdfium comes without a pkg-config file: it's beside fontconfig)
+pdfium_dep = declare_dependency(
+  compile_args : ['-isystem', fontconfig_dep.get_variable('includedir') / 'pdfium'],
+  dependencies : cpp.find_library('pdfium', required : true, dirs : [fontconfig_dep.get_variable('libdir')]),
+)
 
 # Silence pervasive, intentional-idiom warnings so -Werror can gate on real
 # issues instead. These are extension/style diagnostics the codebase relies on
@@ -963,7 +966,8 @@ if gtest_dep.found()
     dependencies : [gtest_dep, freebsdx_ui_dep, dependency('zlib')] + ffmpeg_deps))
   test('pdf viewer', executable('pdf_viewer_test',
     'apps/PDFViewer.xapp/tests/pdf_test.cc', 'apps/PDFViewer.xapp/src/document.cc', 'apps/PDFViewer.xapp/src/text.cc',
-    dependencies : [gtest_dep, poppler_cpp_dep, poppler_dep]))
+    'apps/PDFViewer.xapp/src/system_fonts.cc',
+    dependencies : [gtest_dep, pdfium_dep, fontconfig_dep]))
   test('terminal vt', executable('terminal_vt_test',
     'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
     dependencies : [gtest_dep]))
@@ -1023,7 +1027,7 @@ executable('pdfviewer',
   'apps/PDFViewer.xapp/src/main.cc', 'apps/PDFViewer.xapp/src/page_view.cc', 'apps/PDFViewer.xapp/src/reader.cc',
   'apps/PDFViewer.xapp/src/document.cc', 'apps/PDFViewer.xapp/src/text.cc', 'apps/PDFViewer.xapp/src/system_fonts.cc',
   include_directories : inc_root,
-  dependencies        : [freebsdx_ui_dep, poppler_cpp_dep, poppler_dep, fontconfig_dep, freetype_dep],
+  dependencies        : [freebsdx_ui_dep, pdfium_dep, fontconfig_dep],
   install             : true,
 )
 
@@ -1428,12 +1432,12 @@ if gtest_dep.found()
     suite : 'unit',
   )
 
-  # The PDFs that are printed, read back with Poppler (they're drawn with the system's fonts)
+  # The PDFs that are printed, read back with pdfium (they're drawn with the system's fonts)
   test('xkit print_pdf',
     executable('xkit_print_pdf_test',
       'sdk/xkit/tests/unit/print_pdf_test.cc',
       include_directories : inc_root,
-      dependencies        : [gtest_dep, freebsdx_ui_dep, poppler_cpp_dep],
+      dependencies        : [gtest_dep, freebsdx_ui_dep, pdfium_dep],
     ),
     suite : 'unit',
   )
