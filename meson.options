@@ -1,6 +1,12 @@
 # FreeBSD-X build options
 # Configure with: meson setup build -Doption=value
 
+option('ffmpeg',
+  type        : 'string',
+  value       : '',
+  description : 'FreeBSD-X\'s own ffmpeg, without its GPL parts: the folder packaging/mkffmpeg.sh put it in (-o). Empty: FreeBSD\'s package',
+)
+
 option('voice',
   type        : 'feature',
   value       : 'auto',

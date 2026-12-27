@@ -81,11 +81,34 @@ libarchive_dep = cpp.find_library('archive', required : true)
 libexecinfo_dep = cpp.find_library('execinfo', required : true)  # backtrace() for crash_handler
 
 # FFmpeg — video/audio decode for VideoPlayer, Camera, MusicPlayer
-libavformat_dep   = dependency('libavformat',   required : true)
-libavcodec_dep    = dependency('libavcodec',    required : true)
-libavutil_dep     = dependency('libavutil',     required : true)
-libswscale_dep    = dependency('libswscale',    required : true)
-libswresample_dep = dependency('libswresample', required : true)
+if get_option('ffmpeg') == ''
+  libavformat_dep   = dependency('libavformat',   required : true)
+  libavcodec_dep    = dependency('libavcodec',    required : true)
+  libavutil_dep     = dependency('libavutil',     required : true)
+  libswscale_dep    = dependency('libswscale',    required : true)
+  libswresample_dep = dependency('libswresample', required : true)
+else
+  # Our own (packaging/mkffmpeg.sh), in a folder of its own beside FreeBSD's and installed
+  # with the programs, which look for it there. Its headers come before /usr/local/include's.
+  ff_home = '/usr/local/lib/freebsdx/ffmpeg'
+  ff_from = get_option('ffmpeg') + ff_home
+  ff_deps = {}
+  foreach l : ['avformat', 'avcodec', 'avutil', 'swscale', 'swresample']
+    ff_deps += {l : declare_dependency(
+      compile_args : ['-I' + ff_from / 'include'],
+      link_args    : ['-Wl,-rpath,' + ff_home / 'lib', '-Wl,-rpath-link,' + ff_from / 'lib'],
+      dependencies : cpp.find_library(l, dirs : [ff_from / 'lib'], required : true),
+    )}
+  endforeach
+  libavformat_dep   = ff_deps['avformat']
+  libavcodec_dep    = ff_deps['avcodec']
+  libavutil_dep     = ff_deps['avutil']
+  libswscale_dep    = ff_deps['swscale']
+  libswresample_dep = ff_deps['swresample']
+  foreach d : ['bin', 'lib', 'licence']
+    install_subdir(ff_from / d, install_dir : ff_home, exclude_directories : ['pkgconfig'])
+  endforeach
+endif
 ffmpeg_deps = [
   libavformat_dep, libavcodec_dep, libavutil_dep,
   libswscale_dep, libswresample_dep,
@@ -751,7 +774,7 @@ endif
 executable('xrecord',
   'core/xserver/daemons/xrecord/xrecord.cc',
   include_directories : inc_root,
-  dependencies        : [libavformat_dep, libavcodec_dep, libavutil_dep, libswscale_dep],
+  dependencies        : [libavformat_dep, libavcodec_dep, libavutil_dep, libswscale_dep, dependency('openh264')],
   install             : true,
 )
 
