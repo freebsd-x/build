@@ -668,6 +668,20 @@ test('xblued smoke',
 # retired 2026-11-01: they never ran and never joined XBus; every service lives
 # in the compositor. An out-of-process service registers like xfetch does.
 
+# Keeps the person's own data (com.freebsdx.Notes) for the server, which starts it.
+xdata_exe = executable('xdata',
+  ['core/xserver/daemons/xdata/xdata.cc',
+   'core/xserver/src/crash_handler.cc',
+   'core/xserver/src/notes_service.cc',
+   'core/xserver/src/personal_formats.cc',
+   'core/xserver/src/safe_store.cc',
+   'core/xserver/src/ipc_socket.cc',
+   'core/xserver/src/xbus_message_pool.cc'],
+  include_directories : inc_root,
+  dependencies        : [thread_dep, libexecinfo_dep],
+  install             : true,
+)
+
 # Reads archives for com.freebsdx.Files, in a sandbox: one for each job.
 xarchive_exe = executable('xarchive',
   'core/xserver/daemons/xarchive/xarchive.cc',
@@ -1476,6 +1490,21 @@ if gtest_dep.found()
       include_directories : inc_root,
       dependencies        : [gtest_dep, thread_dep],
     ),
+    suite : 'unit',
+  )
+
+  # The road to the data helper (xdata), and the helper itself
+  test('xserver helper_road',
+    executable('xserver_helper_road_test',
+      'core/xserver/tests/unit/helper_road_test.cc',
+      'core/xserver/src/helper_road.cc',
+      'core/xserver/src/ipc_socket.cc',
+      'core/xserver/src/xbus_message_pool.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    env   : ['XDATA=' + xdata_exe.full_path()],
+    depends : xdata_exe,
     suite : 'unit',
   )
 
