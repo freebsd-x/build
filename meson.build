@@ -273,6 +273,7 @@ install_subdir('sdk/xrender/include/xrender',  install_dir : sdk_incdir)
 sdk_datadir = get_option('datadir') / 'freebsdx' / 'sdk'
 install_subdir('sdk/xkit/template',        install_dir : sdk_datadir, exclude_directories : ['build', 'Hello.xapp/bin'])
 install_subdir('sdk/xkit/template-canvas', install_dir : sdk_datadir, exclude_directories : ['build', 'Board.xapp/bin'])
+install_subdir('sdk/xkit/examples',        install_dir : sdk_datadir)
 install_data('sdk/xkit/docs/GUIDE.md', 'sdk/x2d/docs/GUIDE.md', 'sdk/x3d/docs/GUIDE.md',
              rename      : ['app-guide.md', 'canvas-guide.md', '3d-guide.md'],
              install_dir : get_option('datadir') / 'doc' / 'freebsdx')
@@ -1006,6 +1007,15 @@ if gtest_dep.found()
     'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
     dependencies : [gtest_dep]))
 endif
+
+# The SDK's example apps, as they're given to be changed: built here so that none goes
+# stale, not installed. (packaging/test-sdk.sh builds them from outside, with their own files.)
+foreach example : ['counter', 'todo', 'note', 'pixels']
+  executable('example-' + example, 'sdk/xkit/examples' / example / 'src/main.cc',
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep],
+  )
+endforeach
 
 # The code editor (a repository of its own, that a checkout may not have).
 if import('fs').is_file('apps/Code.xapp/src/main.cc')
