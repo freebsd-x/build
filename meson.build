@@ -269,6 +269,13 @@ install_subdir('include/shared/protocol',      install_dir : sdk_incdir / 'share
 install_subdir('sdk/xkit/include/xkit',       install_dir : sdk_incdir)
 install_subdir('sdk/x2d/include/x2d',         install_dir : sdk_incdir)
 install_subdir('sdk/xrender/include/xrender',  install_dir : sdk_incdir)
+# The SDK's starter apps, which `xpkg new` copies, and its guides.
+sdk_datadir = get_option('datadir') / 'freebsdx' / 'sdk'
+install_subdir('sdk/xkit/template',        install_dir : sdk_datadir, exclude_directories : ['build', 'Hello.xapp/bin'])
+install_subdir('sdk/xkit/template-canvas', install_dir : sdk_datadir, exclude_directories : ['build', 'Board.xapp/bin'])
+install_data('sdk/xkit/docs/GUIDE.md', 'sdk/x2d/docs/GUIDE.md', 'sdk/x3d/docs/GUIDE.md',
+             rename      : ['app-guide.md', 'canvas-guide.md', '3d-guide.md'],
+             install_dir : get_option('datadir') / 'doc' / 'freebsdx')
 install_headers('core/xserver/include/xserver/unique_fd.h',
                 'core/xserver/include/xserver/ipc_socket.h',
                 'core/xserver/include/xserver/xbus_message_pool.h',
@@ -1136,6 +1143,14 @@ executable('xpkg',
   dependencies        : [freebsdx_ui_dep],
   install             : true,
 )
+
+if gtest_dep.found()
+  test('xpkg new',
+    executable('xpkg_new_test', 'tools/tests/xpkg_new_test.cc',
+      cpp_args     : ['-DXPKG_SOURCE_ROOT="' + meson.project_source_root() + '"'],
+      dependencies : [gtest_dep]),
+    suite : 'unit')
+endif
 
 foreach tool : [
   ['freebsdx-diag', ['tools/diag.cc',
