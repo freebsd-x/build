@@ -2188,14 +2188,6 @@ test('xserver app_data',
     suite : 'unit',
   )
 
-  test('xserver display_arrange',
-    executable('xserver_display_arrange_test',
-      ['core/xserver/tests/unit/display_arrange_test.cc'],
-      include_directories : inc_root,
-      dependencies        : [gtest_dep],
-    ),
-    suite : 'unit',
-  )
 
   # The pointer arrow: whole, white over its shadow, inside its picture
   test('xserver cursor_arrow',
@@ -2679,7 +2671,6 @@ if gtest_dep.found()
       'core/xserver/src/gamemode_service.cc',
       'core/xserver/src/timezone_service.cc',
       'core/xserver/src/thermal_service.cc',
-      'core/xserver/src/cursor_size_service.cc',
       'core/xserver/src/screen_timeout_service.cc',
       'core/xserver/src/power_settings.cc',
       'core/xserver/src/pointer_service.cc',
@@ -2724,7 +2715,6 @@ if gtest_dep.found()
       'core/xserver/src/safe_store.cc',
       'core/xserver/src/lock_service_stub.cc',
       'core/xserver/src/battery_health_service.cc',
-      'core/xserver/src/gpu_monitor_service.cc',
       'core/xserver/src/frame_perf_service.cc',
       'core/xserver/src/keymap_service.cc',
       'core/xserver/src/adblock_service.cc',
@@ -2737,7 +2727,6 @@ if gtest_dep.found()
       'core/xserver/src/dns_config_service.cc',
       'core/xserver/src/firewall_service.cc',
       'core/xserver/src/backlight_service.cc',
-      'core/xserver/src/display_arrange_service.cc',
       'core/xserver/src/broadcast_stub.cc',
       'core/xserver/src/priv_broker_stub.cc',
       include_directories : inc_root,
