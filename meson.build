@@ -1364,6 +1364,7 @@ if gtest_dep.found()
   )
   share_ops_test = executable('xserver_share_ops_test',
     'core/xserver/tests/unit/share_ops_test.cc',
+    'core/xserver/src/net_shares.cc',
     'core/xserver/src/media_ops.cc',
     'core/xserver/src/file_ops.cc',
     include_directories : inc_root,
@@ -1386,6 +1387,7 @@ if gtest_dep.found()
     executable('xserver_files_service_test',
       'core/xserver/tests/unit/files_service_test.cc',
       'core/xserver/src/files_service.cc',
+      'core/xserver/src/net_shares.cc',
       'core/xserver/src/archive_ops.cc',
       'core/xserver/src/media_ops.cc',
       'core/xserver/src/file_ops.cc',
