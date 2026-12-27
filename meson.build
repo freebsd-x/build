@@ -1933,14 +1933,6 @@ test('xserver app_data',
     suite : 'unit',
   )
 
-  test('xserver frame_perf',
-    executable('xserver_frame_perf_test',
-      ['core/xserver/tests/unit/frame_perf_test.cc'],
-      include_directories : inc_root,
-      dependencies        : [gtest_dep],
-    ),
-    suite : 'unit',
-  )
   test('xserver refresh_rates',
     executable('xserver_refresh_rates_test',
       ['core/xserver/tests/unit/refresh_rates_test.cc'],
@@ -2723,7 +2715,6 @@ if gtest_dep.found()
       'core/xserver/src/safe_store.cc',
       'core/xserver/src/lock_service_stub.cc',
       'core/xserver/src/battery_health_service.cc',
-      'core/xserver/src/frame_perf_service.cc',
       'core/xserver/src/keymap_service.cc',
       'core/xserver/src/adblock_service.cc',
       'core/xserver/src/fetch_broker.cc',
@@ -2751,7 +2742,6 @@ if gtest_dep.found()
     'core/xserver/src/vulkan_compositor.cc',
     'core/xserver/src/window_decorator.cc',
     'core/xserver/src/gpu_profiler.cc',
-    'core/xserver/src/frame_perf_service.cc', # vulkan_compositor.cc publishes frame timings here
     'core/xserver/src/ipc_socket.cc',
     'core/xserver/src/xbus_message_pool.cc',
     # xrender pipeline (compositor side — typography_backend.cc not needed here)
