@@ -1020,12 +1020,12 @@ endforeach
 # The code editor (a repository of its own, that a checkout may not have).
 if import('fs').is_file('apps/Code.xapp/src/main.cc')
   executable('code', 'apps/Code.xapp/src/main.cc',
-    include_directories : inc_root,
+    include_directories : [inc_root, include_directories('.')],   # (tools/xpkg_new.h)
     dependencies        : [freebsdx_ui_dep, dependency('threads')],
     install             : true,
   )
   if gtest_dep.found()
-    test('code', executable('code_test', 'apps/Code.xapp/tests/core_test.cc', dependencies : [gtest_dep]))
+    test('code', executable('code_test', 'apps/Code.xapp/tests/core_test.cc', include_directories : include_directories('.'), dependencies : [gtest_dep]))
   endif
 endif
 
