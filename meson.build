@@ -279,6 +279,18 @@ install_subdir('sdk/xkit/examples',        install_dir : sdk_datadir)
 install_data('sdk/xkit/docs/GUIDE.md', 'sdk/x2d/docs/GUIDE.md', 'sdk/x3d/docs/GUIDE.md',
              rename      : ['app-guide.md', 'canvas-guide.md', '3d-guide.md'],
              install_dir : get_option('datadir') / 'doc' / 'freebsdx')
+# Every public class and function, from the headers' own comments. (Written anew at each build:
+# it takes a second, and a header added is in it.)
+custom_target('sdk-reference',
+  output           : 'reference.html',
+  command          : [find_program('python3'), files('scripts/make-reference.py'),
+                      '--sdk', meson.project_source_root() / 'sdk', '-o', '@OUTPUT@'],
+  build_by_default : true,
+  build_always_stale : true,
+  console          : false,
+  install          : true,
+  install_dir      : get_option('datadir') / 'doc' / 'freebsdx',
+)
 install_headers('core/xserver/include/xserver/unique_fd.h',
                 'core/xserver/include/xserver/ipc_socket.h',
                 'core/xserver/include/xserver/xbus_message_pool.h',
@@ -2426,6 +2438,13 @@ test('xserver app_data',
   test('design lint',
     find_program('python3'),
     args  : [files('scripts/lint-design.py'), meson.project_source_root()],
+    suite : 'unit',
+  )
+
+  # The SDK's reference page: how it reads a header, and that nothing public is left out.
+  test('SDK reference',
+    find_program('python3'),
+    args  : [files('scripts/reference-test.py')],
     suite : 'unit',
   )
 
