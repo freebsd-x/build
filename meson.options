@@ -7,6 +7,12 @@ option('voice',
   description : 'Voice input in the Assistant (whisper.cpp): auto builds it when whisper.cpp is installed',
 )
 
+option('windows_shares',
+  type        : 'feature',
+  value       : 'auto',
+  description : 'The helper for folders other computers share (xsmb, over Samba\'s libsmbclient): auto builds it when Samba is installed',
+)
+
 option('enable_xwayland',
   type        : 'boolean',
   value       : true,

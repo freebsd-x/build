@@ -685,6 +685,19 @@ xmtp_exe = executable('xmtp',
   install             : true,
 )
 
+# The same for a folder another computer shares (SMB 2 and 3). It uses Samba's libsmbclient, which
+# is GPL version 3: a program of its own, that nothing links with, and not in the desktop's package
+# (so not installed from here). Built only where Samba is.
+smbclient_dep = dependency('smbclient', required : get_option('windows_shares'))
+if smbclient_dep.found()
+  xsmb_exe = executable('xsmb',
+    'core/xserver/daemons/xsmb/xsmb.cc',
+    include_directories : inc_root,
+    dependencies        : [smbclient_dep],
+    install             : false,
+  )
+endif
+
 # XTFS's tools (kernel/xtfs, its own MIT file system for sticks): xsessiond formats with the first;
 # the driver, xtfs.ko, is in the freebsd-x-kmod package. (A tree without that repo builds without
 # them; mkpkg.sh doesn't package one.)
@@ -1343,6 +1356,30 @@ if gtest_dep.found()
     depends : xmtp_exe,
     suite : 'unit',
   )
+  # ... and other computers' shared folders: a made-up one, and a Samba server of the test's own
+  xsmb_fake_exe = executable('xsmb_fake',
+    'core/xserver/daemons/xsmb/xsmb_fake.cc',
+    include_directories : inc_root,
+  )
+  share_ops_test = executable('xserver_share_ops_test',
+    'core/xserver/tests/unit/share_ops_test.cc',
+    'core/xserver/src/media_ops.cc',
+    'core/xserver/src/file_ops.cc',
+    include_directories : inc_root,
+    dependencies        : [gtest_dep, thread_dep],
+  )
+  test('xserver share_ops', share_ops_test,
+    env   : {'XSMB' : xsmb_fake_exe.full_path()},
+    depends : xsmb_fake_exe,
+    suite : 'unit',
+  )
+  if smbclient_dep.found()
+    test('xserver share_ops with Samba', find_program('python3'),
+      args    : ['-B', files('core/xserver/tests/smb/real_share.py'), share_ops_test, xsmb_exe],
+      suite   : 'unit',
+      timeout : 90,
+    )
+  endif
   # ... as the app asks for it
   test('xserver files_service',
     executable('xserver_files_service_test',
