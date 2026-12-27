@@ -1007,6 +1007,18 @@ if gtest_dep.found()
     dependencies : [gtest_dep]))
 endif
 
+# The code editor (a repository of its own, that a checkout may not have).
+if import('fs').is_file('apps/Code.xapp/src/main.cc')
+  executable('code', 'apps/Code.xapp/src/main.cc',
+    include_directories : inc_root,
+    dependencies        : [freebsdx_ui_dep, dependency('threads')],
+    install             : true,
+  )
+  if gtest_dep.found()
+    test('code', executable('code_test', 'apps/Code.xapp/tests/core_test.cc', dependencies : [gtest_dep]))
+  endif
+endif
+
 # ── Applications — with extra dependencies ────────────────────────────────────
 if have_x3d and import('fs').is_file('apps/Scene3D.xapp/src/main.cc')
   executable('scene3d',
