@@ -1653,6 +1653,16 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # Where the keyboard goes when what had it is gone — pure choosing
+  test('xkit focus_place',
+    executable('xkit_focus_place_test',
+      ['sdk/xkit/tests/unit/focus_place_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # Screen-reader phrasing — pure node→utterance logic
   test('xkit a11y_phrasing',
     executable('xkit_a11y_phrasing_test',
