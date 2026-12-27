@@ -226,10 +226,10 @@ libfreebsdx_ui = shared_library('fbx-ui',
   # its backtrace() at the final .so link.
   link_whole   : [libxrender, libx2d, libx2d_gpu, libxkit],
   # ABI versioning: full version tracks the project; soversion is the major only.
-  # Emits libfbx-ui.so.2 (SONAME) -> .so.1.0.0. Bump soversion on any
+  # Emits libfbx-ui.so.3 (SONAME) -> .so.1.0.0. Bump soversion on any
   # ABI-breaking change so old app binaries fail to load loudly (see docs/ABI.md).
   version      : meson.project_version(),
-  soversion    : '2',
+  soversion    : '3',
   dependencies : [
     freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, libjpeg_dep, vulkan_dep,
     gbm_dep, egl_dep, glesv2_dep, thread_dep, libexecinfo_dep, dependency('zlib'),
