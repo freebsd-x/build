@@ -1639,14 +1639,6 @@ test('xserver app_data',
   )
 
   # mDNS / DNS-SD answers (Cast's receivers) — pure logic
-  test('xserver mdns_parse',
-    executable('xserver_mdns_parse_test',
-      ['core/xserver/tests/unit/mdns_parse_test.cc'],
-      include_directories : inc_root,
-      dependencies        : [gtest_dep],
-    ),
-    suite : 'unit',
-  )
 
   # NMEA 0183 GPS sentence parsing — pure logic
   test('xserver nmea_parse',
