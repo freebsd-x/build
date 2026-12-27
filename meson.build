@@ -2448,6 +2448,21 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # An app built with the last release still runs with this toolkit, or the library's number
+  # was raised (sdk/xkit/docs/ABI.md).
+  test('SDK promise',
+    find_program('python3'),
+    args    : [files('scripts/sdk-abi.py'), meson.project_build_root()],
+    depends : [libfreebsdx_ui],
+    suite   : 'unit',
+    timeout : 120,
+  )
+  test('SDK promise, the check itself',
+    find_program('python3'),
+    args  : [files('scripts/sdk-abi-test.py')],
+    suite : 'unit',
+  )
+
   # Shell-free spawning + Wi-Fi join commands (PSK vs the 802.11i vectors)
   test('xserver spawn_wifi',
     executable('xserver_spawn_wifi_test',
