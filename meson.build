@@ -160,12 +160,12 @@ meson.add_install_script('sh', '-c',
   'd="$MESON_INSTALL_DESTDIR_PREFIX/share/freebsdx/freebsdx.p" && ' +
   'install -d -m 755 "$d" && install -m 644 "$MESON_BUILD_ROOT"/freebsdx.p/*.spv "$d"/')
 
-# The session commands: fbx-startx starts the desktop on a console, fbx-stopx
-# stops it, fbx-restartx starts it again with what is installed, fbx-hwreport
+# The session commands: startx starts the desktop on a console, stopx
+# stops it, restartx starts it again with what is installed, hwreport
 # writes what's needed to know about the machine, xlog reads the desktop's log.
-# (Not startx: xinit's owns /usr/local/bin/startx.)
-install_data('core/xserver/session/fbx-startx', 'core/xserver/session/fbx-stopx',
-             'core/xserver/session/fbx-restartx', 'core/xserver/session/fbx-hwreport',
+# (xinit's startx has the same path: the two packages can't be installed together.)
+install_data('core/xserver/session/startx', 'core/xserver/session/stopx',
+             'core/xserver/session/restartx', 'core/xserver/session/hwreport',
              'core/xserver/session/xlog',
   install_dir  : get_option('bindir'),
   install_mode : 'rwxr-xr-x')
@@ -1162,7 +1162,7 @@ executable('freebsdx-verify',
   install             : true,
 )
 
-# xlogd: the desktop's log, one per session with every line timed (fbx-startx
+# xlogd: the desktop's log, one per session with every line timed (startx
 # puts the compositor's output, and so what it starts, through it); xlog reads it.
 xlogd = executable('xlogd', 'core/xserver/session/xlogd.cc',
   include_directories : inc_root,
