@@ -897,7 +897,7 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
@@ -1511,6 +1511,8 @@ if gtest_dep.found()
     executable('xserver_print_service_test',
       'core/xserver/tests/unit/print_service_test.cc',
       'core/xserver/src/print_service.cc',
+      'core/xserver/src/printers_nearby.cc',
+      'core/xserver/src/nearby.cc',
       'sdk/xkit/src/translator.cc',   # (its notices, in the desktop's language)
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
@@ -1747,6 +1749,16 @@ test('xserver app_data',
        'core/xserver/src/net_conn.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # The printers nearby: what they say of themselves, and the search
+  test('xserver printers_nearby',
+    executable('xserver_printers_nearby_test',
+      ['core/xserver/tests/unit/printers_nearby_test.cc', 'core/xserver/src/printers_nearby.cc', 'core/xserver/src/nearby.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
     ),
     suite : 'unit',
   )
