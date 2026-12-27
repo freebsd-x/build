@@ -1379,6 +1379,7 @@ if gtest_dep.found()
   share_ops_test = executable('xserver_share_ops_test',
     'core/xserver/tests/unit/share_ops_test.cc',
     'core/xserver/src/net_shares.cc',
+    'core/xserver/src/nearby.cc',
     'core/xserver/src/keychain_store.cc',
     'core/xserver/src/media_ops.cc',
     'core/xserver/src/file_ops.cc',
@@ -1386,7 +1387,7 @@ if gtest_dep.found()
     dependencies        : [gtest_dep, thread_dep, libcrypto_dep],
   )
   test('xserver share_ops', share_ops_test,
-    env   : {'XSMB' : xsmb_fake_exe.full_path()},
+    env   : {'XSMB' : xsmb_fake_exe.full_path(), 'FBX_NEARBY' : 'none'},
     depends : xsmb_fake_exe,
     suite : 'unit',
   )
@@ -1412,6 +1413,7 @@ if gtest_dep.found()
       'core/xserver/tests/unit/files_service_test.cc',
       'core/xserver/src/files_service.cc',
       'core/xserver/src/net_shares.cc',
+      'core/xserver/src/nearby.cc',
       'core/xserver/src/keychain_store.cc',
       'core/xserver/src/archive_ops.cc',
       'core/xserver/src/media_ops.cc',
@@ -1670,7 +1672,23 @@ test('xserver app_data',
     suite : 'unit',
   )
 
-  # mDNS / DNS-SD answers (Cast's receivers) — pure logic
+  # The computers nearby: what mDNS / DNS-SD answers say, and WS-Discovery's; and the search
+  test('xserver mdns_parse',
+    executable('xserver_mdns_parse_test',
+      ['core/xserver/tests/unit/mdns_parse_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+  test('xserver nearby',
+    executable('xserver_nearby_test',
+      ['core/xserver/tests/unit/nearby_test.cc', 'core/xserver/src/nearby.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
 
   # NMEA 0183 GPS sentence parsing — pure logic
   test('xserver nmea_parse',
