@@ -694,11 +694,14 @@ test('xblued smoke',
 # retired 2026-11-01: they never ran and never joined XBus; every service lives
 # in the compositor. An out-of-process service registers like xfetch does.
 
-# Keeps the person's own data (notes, bookmarks, ...) for the server, which starts it.
+# Keeps the person's own data (notes, contacts, the calendar, bookmarks, ...) for the server, which starts it.
 xdata_exe = executable('xdata',
   ['core/xserver/daemons/xdata/xdata.cc',
    'core/xserver/src/crash_handler.cc',
    'core/xserver/src/notes_service.cc',
+   'core/xserver/src/contacts_service.cc',
+   'core/xserver/src/calendar_service.cc',
+   'core/xserver/src/reminder_service.cc',
    'core/xserver/src/web_data_service.cc',
    'core/xserver/src/wol_service.cc',
    'core/xserver/src/crash_reporter_service.cc',
@@ -1530,6 +1533,7 @@ if gtest_dep.found()
   test('xserver helper_road',
     executable('xserver_helper_road_test',
       'core/xserver/tests/unit/helper_road_test.cc',
+      'sdk/xkit/src/translator.cc',   # (the reminders, in the desktop's language)
       'core/xserver/src/helper_road.cc',
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
@@ -2785,6 +2789,7 @@ if gtest_dep.found()
       'core/xserver/src/device_services.cc',
       'core/xserver/src/infra_services.cc',
       'core/xserver/src/personal_services.cc',
+      'core/xserver/src/reminder_service.cc',
       'core/xserver/src/desktop_services.cc',
       'core/xserver/src/ime_service.cc',
       'core/xserver/src/login_items_service.cc',
