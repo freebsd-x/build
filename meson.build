@@ -922,7 +922,7 @@ executable('terminal',
   dependencies        : [freebsdx_ui_dep],
   install             : true,
 )
-executable('fbx-open', 'apps/Terminal.xapp/src/fbx_open.cc',
+executable('xopen', 'apps/Terminal.xapp/src/xopen.cc',
   include_directories : inc_root,
   install             : true,
 )
