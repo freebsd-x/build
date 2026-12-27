@@ -106,7 +106,7 @@ else
   libswscale_dep    = ff_deps['swscale']
   libswresample_dep = ff_deps['swresample']
   foreach d : ['bin', 'lib', 'licence']
-    install_subdir(ff_from / d, install_dir : ff_home, exclude_directories : ['pkgconfig'])
+    install_subdir(ff_from / d, install_dir : ff_home, exclude_directories : ['pkgconfig'], follow_symlinks : false)
   endforeach
 endif
 ffmpeg_deps = [
@@ -230,20 +230,22 @@ libfreebsdx_ui = shared_library('fbx-ui',
   # ABI-breaking change so old app binaries fail to load loudly (see docs/ABI.md).
   version      : meson.project_version(),
   soversion    : '3',
-  dependencies : [
+  # (ffmpeg first: run from the build folder, the libraries are looked for in this order,
+  # and FreeBSD's of the same name are in /usr/local/lib.)
+  dependencies : ffmpeg_deps + [
     freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, libjpeg_dep, vulkan_dep,
     gbm_dep, egl_dep, glesv2_dep, thread_dep, libexecinfo_dep, dependency('zlib'),
-  ] + ffmpeg_deps,
+  ],
   install : true,
 )
 
 freebsdx_ui_dep = declare_dependency(
   link_with           : libfreebsdx_ui,
   include_directories : inc_root,
-  dependencies        : [
+  dependencies        : ffmpeg_deps + [
     freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, libjpeg_dep, vulkan_dep,
     gbm_dep, egl_dep, glesv2_dep, thread_dep,
-  ] + ffmpeg_deps,
+  ],
 )
 
 # ── Licence texts ─────────────────────────────────────────────────────────────
@@ -993,12 +995,12 @@ if gtest_dep.found()
     'apps/MusicPlayer.xapp/tests/music_test.cc', 'apps/MusicPlayer.xapp/src/library.cc',
     'apps/MusicPlayer.xapp/src/player.cc',
     include_directories : inc_root,
-    dependencies : [gtest_dep, freebsdx_ui_dep] + ffmpeg_deps))
+    dependencies : ffmpeg_deps + [gtest_dep, freebsdx_ui_dep]))
   test('image viewer', executable('image_viewer_test',
     'apps/ImageViewer.xapp/tests/picture_test.cc', 'apps/ImageViewer.xapp/src/edit.cc', 'apps/ImageViewer.xapp/src/words.cc',
     'apps/ImageViewer.xapp/src/details.cc', 'apps/ImageViewer.xapp/src/save.cc',
     include_directories : inc_root,
-    dependencies : [gtest_dep, freebsdx_ui_dep, dependency('zlib')] + ffmpeg_deps))
+    dependencies : ffmpeg_deps + [gtest_dep, freebsdx_ui_dep, dependency('zlib')]))
   test('pdf viewer', executable('pdf_viewer_test',
     'apps/PDFViewer.xapp/tests/pdf_test.cc', 'apps/PDFViewer.xapp/src/document.cc', 'apps/PDFViewer.xapp/src/text.cc',
     'apps/PDFViewer.xapp/src/system_fonts.cc',
@@ -1074,7 +1076,7 @@ foreach app : [
 ]
   executable(app[0], app[1],
     include_directories : inc_root,
-    dependencies        : [freebsdx_ui_dep, dependency('zlib')] + ffmpeg_deps,
+    dependencies        : ffmpeg_deps + [freebsdx_ui_dep, dependency('zlib')],
     install             : true,
   )
 endforeach
