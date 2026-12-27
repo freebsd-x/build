@@ -1941,6 +1941,14 @@ test('xserver app_data',
     ),
     suite : 'unit',
   )
+  test('xserver refresh_rates',
+    executable('xserver_refresh_rates_test',
+      ['core/xserver/tests/unit/refresh_rates_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
 
 
   test('xserver keymap',
