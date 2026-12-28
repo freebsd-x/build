@@ -218,6 +218,11 @@ have_x3d = import('fs').is_file('sdk/x3d/meson.build')
 if have_x3d
   subdir('sdk/x3d')
 endif
+# What games need (a tree without that repo builds without it).
+have_xgame = import('fs').is_file('sdk/xgame/meson.build')
+if have_xgame
+  subdir('sdk/xgame')
+endif
 
 # ── SDK shared library (libfbx-ui) ───────────────────────────────────────
 # Bundles libxrender + libx2d (and its graphics-card half) + libxkit into a single shared library that all apps link.
@@ -1044,6 +1049,16 @@ if import('fs').is_file('apps/Code.xapp/src/main.cc')
 endif
 
 # ── Applications — with extra dependencies ────────────────────────────────────
+# xgame's own games: examples to read and play, not installed.
+if have_xgame
+  executable('hop', 'sdk/xgame/example/src/main.cc', 'sdk/xgame/example/src/world.cc',
+    dependencies : [xgame_view_dep, freebsdx_ui_dep])
+  executable('boxes', 'sdk/xgame/boxes/src/main.cc',
+    dependencies : [xgame_view_dep, boxes_dep, freebsdx_ui_dep])
+  executable('starfall', 'sdk/xgame/template/src/main.cc',
+    dependencies : [xgame_view_dep, freebsdx_ui_dep])
+endif
+
 if have_x3d and import('fs').is_file('apps/Scene3D.xapp/src/main.cc')
   executable('scene3d',
     'apps/Scene3D.xapp/src/main.cc', 'apps/Scene3D.xapp/src/scenes.cc',
