@@ -1256,7 +1256,6 @@ executable('xcrash-collect', 'tools/crash_collect.cc',
 foreach tool : [
   ['freebsdx-diag-ui',  'tools/diag_ui.cc'],
   ['freebsdx-health',   'tools/runtime_health_check.cc'],
-  ['freebsdx-headless-capture','tools/headless_capture.cc'],
 ]
   executable(tool[0], tool[1],
     include_directories : inc_root,
@@ -1264,6 +1263,12 @@ foreach tool : [
     install             : true,
   )
 endforeach
+
+headless_capture = executable('freebsdx-headless-capture', 'tools/headless_capture.cc',
+  include_directories : inc_root,
+  dependencies        : [freebsdx_ui_dep],
+  install             : true,
+)
 
 # Tests, not part of the desktop: built for the e2e "smoke-tools" scenario, which
 # runs every freebsdx-*-smoke in the build folder, and never installed.
@@ -2491,6 +2496,13 @@ test('xserver app_data',
   test('design lint',
     find_program('python3'),
     args  : [files('scripts/lint-design.py'), meson.project_source_root()],
+    suite : 'unit',
+  )
+
+  # The tests' own camera: the desktop's answer is told from what everyone is told.
+  test('headless capture',
+    find_program('python3'),
+    args  : [files('tools/tests/headless_capture_test.py'), headless_capture],
     suite : 'unit',
   )
 
