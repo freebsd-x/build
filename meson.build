@@ -2900,6 +2900,7 @@ if gtest_dep.found()
     'sdk/xrender/src/font_manager.cc',
     'sdk/xrender/src/image_decoder.cc',
     'sdk/xrender/src/svg_engine.cc',
+    'sdk/xrender/src/raster.cc',   # (svg_engine.cc draws with it)
   ) + [xrender_icons]
 
   test('xserver offscreen_render',
