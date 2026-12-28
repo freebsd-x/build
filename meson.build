@@ -1289,6 +1289,12 @@ executable('xserver_visual_test',
   install             : false,
 )
 
+# What a hardware report holds of the log: nothing of what the person looked at.
+test('hwreport log', find_program('sh'),
+  args  : [files('core/xserver/tests/hwreport_log_test.sh'), files('core/xserver/session/hwreport')],
+  suite : 'unit',
+)
+
 # ── xserver unit tests ────────────────────────────────────────────────────────
 # These live in core/xserver/meson.build for the standalone build but must be
 # declared here too so they are picked up by the root `meson test --suite unit`.
