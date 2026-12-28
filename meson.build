@@ -77,6 +77,7 @@ libutil_dep    = cpp.find_library('util',    required : true)
 libpam_dep     = cpp.find_library('pam',     required : true)
 libcrypt_dep   = cpp.find_library('crypt',   required : true)   # (xsessiond's test accounts)
 libcrypto_dep  = cpp.find_library('crypto',  required : true)
+libmd_dep      = cpp.find_library('md',      required : true)   # (the sum of a model that's fetched)
 libarchive_dep = cpp.find_library('archive', required : true)
 libexecinfo_dep = cpp.find_library('execinfo', required : true)  # backtrace() for crash_handler
 
@@ -319,7 +320,7 @@ compositor_deps = [
   vulkan_dep, wayland_server_dep,
   freetype_dep, harfbuzz_dep, fontconfig_dep,
   thread_dep, libpng_dep, libjpeg_dep, xkbcommon_dep,
-  libpam_dep, libcrypto_dep, libarchive_dep, libutil_dep, libexecinfo_dep,
+  libpam_dep, libcrypto_dep, libmd_dep, libarchive_dep, libutil_dep, libexecinfo_dep,
   cups_dep,
   cpp.find_library('sdp'),   # (a headset's Hands-Free channel: bluetooth_audio.cc)
 ]
@@ -1826,6 +1827,16 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # The AI on this computer: fetched, checked, started and removed (made-up models)
+  test('xserver local_ai',
+    executable('xserver_local_ai_test',
+      ['core/xserver/tests/unit/local_ai_test.cc', 'core/xserver/src/local_ai.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep, libmd_dep],
+    ),
+    suite : 'unit',
+  )
+
   # DNS + Proxy config — pure parse/serialize logic
   test('xserver net_config',
     executable('xserver_net_config_test',
@@ -2905,6 +2916,8 @@ if gtest_dep.found()
       'core/xserver/src/opt_storage_service.cc',
       'core/xserver/src/mime_service.cc',
       'core/xserver/src/app_sandbox_service.cc',
+      'core/xserver/src/local_ai.cc',
+      'core/xserver/src/local_ai_service.cc',
       'core/xserver/src/consent_broker.cc',
       'core/xserver/src/permission_store.cc',
       'core/xserver/src/notif_services.cc',
@@ -2929,7 +2942,7 @@ if gtest_dep.found()
       'core/xserver/src/broadcast_stub.cc',
       'core/xserver/src/priv_broker_stub.cc',
       include_directories : inc_root,
-      dependencies        : [gtest_dep, thread_dep, cups_dep, libcrypto_dep],
+      dependencies        : [gtest_dep, thread_dep, cups_dep, libcrypto_dep, libmd_dep],
     ),
     suite   : 'smoke',
     timeout : 30,
