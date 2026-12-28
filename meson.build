@@ -2267,6 +2267,16 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # Whatever a headset sends: random bytes, and good messages spoiled.
+  test('xserver headset junk',
+    executable('xserver_headset_junk_test',
+      ['core/xserver/tests/unit/headset_junk_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver a2dp source',
     executable('xserver_a2dp_source_test',
       ['core/xserver/tests/unit/a2dp_source_test.cc', 'core/xserver/src/a2dp_source.cc'],
