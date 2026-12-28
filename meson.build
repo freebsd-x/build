@@ -231,10 +231,11 @@ libfreebsdx_ui = shared_library('fbx-ui',
   # crash_handler comes in via link_whole libxkit; libexecinfo below satisfies
   # its backtrace() at the final .so link.
   link_whole   : [libxrender, libx2d, libx2d_gpu, libxkit],
-  # ABI versioning: full version tracks the project; soversion is the major only.
-  # Emits libfbx-ui.so.3 (SONAME) -> .so.1.0.0. Bump soversion on any
-  # ABI-breaking change so old app binaries fail to load loudly (see docs/ABI.md).
-  version      : meson.project_version(),
+  # The library's own version (docs/ABI.md): raised at a change that would break an app built
+  # with the one before, so that such an app says so instead of starting. It's in the file's name
+  # too (libfbx-ui.so.3.0.0): with one name for all, a link an older package left (.so.2) would
+  # lead to this one, and the app would start with a library it wasn't built for.
+  version      : '3.0.0',
   soversion    : '3',
   # (ffmpeg first: run from the build folder, the libraries are looked for in this order,
   # and FreeBSD's of the same name are in /usr/local/lib.)
