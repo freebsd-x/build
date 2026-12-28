@@ -260,6 +260,17 @@ freebsdx_ui_dep = declare_dependency(
 install_data('build/LICENSE', 'build/licenses/third-party.txt',
              install_dir : get_option('datadir') / 'freebsdx' / 'licenses')
 
+# The program that runs the AI on this computer, where it was built (packaging/mkllama.sh).
+if get_option('llama') != ''
+  llama_home = '/usr/local/lib/freebsdx/llama'
+  if not import('fs').is_file(get_option('llama') + llama_home / 'licence/SOURCE')
+    error('no llama.cpp in ' + get_option('llama') + ': packaging/mkllama.sh -o puts it there')
+  endif
+  foreach d : ['bin', 'lib', 'licence']
+    install_subdir(get_option('llama') + llama_home / d, install_dir : llama_home, follow_symlinks : false)
+  endforeach
+endif
+
 # ── Installable app SDK: headers + pkg-config (A2) ────────────────────────────
 # Turns the in-tree library into something an out-of-tree .xapp can build against
 # with `dependency('fbx-ui')`. Public surface = the app-facing header trees

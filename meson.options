@@ -66,3 +66,8 @@ option('tests',
   value       : 'auto',
   description : 'Build the gtest unit tests (auto: when gtest is installed; disabled for packages)',
 )
+
+option('llama',
+  type        : 'string',
+  value       : '',
+  description : 'FreeBSD-X\'s own llama.cpp, which runs the AI on this computer: the folder packaging/mkllama.sh put it in (-o). Empty: none, and FreeBSD\'s package llama-cpp is used if it\'s there')
