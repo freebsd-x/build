@@ -336,6 +336,7 @@ compositor_deps = [
   cups_dep,
   cpp.find_library('sdp'),   # (a headset's Hands-Free channel: bluetooth_audio.cc)
   dependency('zlib'),        # (Remote Desktop's packed pictures: rfb_encode.cc)
+  cpp.find_library('ssl'),   # (... and its encrypted sign-in: rfb_tls.cc)
 ]
 
 # ── Compositor executable ──────────────────────────────────────────────────────
