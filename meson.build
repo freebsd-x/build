@@ -39,8 +39,12 @@ curl_dep      = dependency('libcurl',         required : true)
 cpp = meson.get_compiler('cpp')
 
 # (pdfium comes without a pkg-config file: it's beside fontconfig)
+# It gives out the names of a FreeType of its own, which everything in the PDF Viewer then
+# got instead of the system's (the emoji font wouldn't load: "unknown file format"). The
+# system's is named before it, needed by our own code or not, and is what both use.
 pdfium_dep = declare_dependency(
   compile_args : ['-isystem', fontconfig_dep.get_variable('includedir') / 'pdfium'],
+  link_args    : ['-Wl,--push-state,--no-as-needed', '-L' + fontconfig_dep.get_variable('libdir'), '-lfreetype', '-Wl,--pop-state'],
   dependencies : cpp.find_library('pdfium', required : true, dirs : [fontconfig_dep.get_variable('libdir')]),
 )
 
