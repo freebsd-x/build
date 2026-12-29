@@ -242,6 +242,7 @@ libfreebsdx_ui = shared_library('fbx-ui',
   dependencies : ffmpeg_deps + [
     freetype_dep, harfbuzz_dep, fontconfig_dep, libpng_dep, libjpeg_dep, vulkan_dep,
     gbm_dep, egl_dep, glesv2_dep, thread_dep, libexecinfo_dep, dependency('zlib'),
+    meson.get_compiler('cpp').find_library('crypto'),   # (xkit's media_licence.cc)
   ],
   install : true,
 )
