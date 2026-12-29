@@ -850,7 +850,7 @@ executable('xfetch',
    'core/xserver/src/broadcast_stub.cc',
    'core/xserver/src/crash_handler.cc'],
   include_directories : inc_root,
-  dependencies        : [thread_dep, libexecinfo_dep, curl_dep, dependency('openssl')],   # (a certificate's missing issuer)
+  dependencies        : [thread_dep, libexecinfo_dep, curl_dep, dependency('openssl'), dependency('sqlite3')],   # (a certificate's missing issuer; pages' databases)
   install             : true,
 )
 
@@ -2611,7 +2611,7 @@ test('xserver app_data',
       'core/xserver/tests/unit/web_cache_test.cc',
       'core/xserver/daemons/xfetch/web_cache.cc',
       include_directories : inc_root,
-      dependencies        : [gtest_dep, thread_dep, curl_dep, dependency('openssl')],
+      dependencies        : [gtest_dep, thread_dep, curl_dep, dependency('openssl'), dependency('sqlite3')],
     ),
     suite : 'unit',
   )
