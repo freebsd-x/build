@@ -3032,6 +3032,7 @@ if gtest_dep.found()
       'core/xserver/src/proxy_service.cc',
       'core/xserver/src/wol_service.cc',
       'core/xserver/src/mounted_vol_service.cc',
+      'core/xserver/src/font_manager_service.cc',
       'core/xserver/src/process_service.cc',
       'core/xserver/src/syslog_service.cc',
       'core/xserver/src/dnd_service.cc',
