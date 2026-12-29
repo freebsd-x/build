@@ -3068,6 +3068,7 @@ if gtest_dep.found()
   test('xserver service_roundtrip',
     executable('xserver_service_roundtrip_test',
       'core/xserver/tests/smoke/service_roundtrip_test.cc',
+      'core/xserver/src/airplane_mode_service.cc',
       'sdk/xkit/src/translator.cc',   # (the compositor's own words)
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
