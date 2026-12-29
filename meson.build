@@ -3067,6 +3067,7 @@ if gtest_dep.found()
   # opcode/service_name, decodable payload) + persistence round-trips. No compositor.
   test('xserver service_roundtrip',
     executable('xserver_service_roundtrip_test',
+      'core/xserver/src/security_context_service.cc',
       'core/xserver/tests/smoke/service_roundtrip_test.cc',
       'core/xserver/src/airplane_mode_service.cc',
       'sdk/xkit/src/translator.cc',   # (the compositor's own words)
