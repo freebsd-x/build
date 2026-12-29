@@ -959,7 +959,7 @@ endforeach
 
 # The terminal: its emulator (vt.cc) beside the app, and that tested on its own.
 executable('terminal',
-  'apps/Terminal.xapp/src/main.cc', 'apps/Terminal.xapp/src/vt.cc',
+  'apps/Terminal.xapp/src/main.cc', 'apps/Terminal.xapp/src/terminal_view.cc', 'apps/Terminal.xapp/src/vt.cc',
   include_directories : inc_root,
   dependencies        : [freebsdx_ui_dep],
   install             : true,
@@ -1054,7 +1054,8 @@ endforeach
 # The code editor (a repository of its own, that a checkout may not have).
 if import('fs').is_file('apps/Code.xapp/src/main.cc')
   executable('code', 'apps/Code.xapp/src/main.cc',
-    include_directories : [inc_root, include_directories('.')],   # (tools/xpkg_new.h)
+    'apps/Terminal.xapp/src/terminal_view.cc', 'apps/Terminal.xapp/src/vt.cc',   # (its terminal)
+    include_directories : [inc_root, include_directories('.', 'apps/Terminal.xapp/src')],   # (tools/xpkg_new.h)
     dependencies        : [freebsdx_ui_dep, dependency('threads')],
     install             : true,
   )
