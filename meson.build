@@ -284,6 +284,7 @@ sdk_incdir = get_option('includedir') / 'freebsdx'
 # as the Assistant does, which is also built on its own against what's installed here.)
 install_headers('include/shared/protocol.h', 'include/shared/logger.h', 'include/shared/icons.h',
                 'include/shared/aside.h', 'include/shared/app_data.h', 'include/shared/personal_data.h',
+                'include/shared/file_systems.h',
                 subdir : 'freebsdx/shared')
 # protocol.h includes its parts (review #10).
 install_subdir('include/shared/protocol',      install_dir : sdk_incdir / 'shared')
