@@ -335,6 +335,7 @@ compositor_deps = [
   libpam_dep, libcrypto_dep, libmd_dep, libarchive_dep, libutil_dep, libexecinfo_dep,
   cups_dep,
   cpp.find_library('sdp'),   # (a headset's Hands-Free channel: bluetooth_audio.cc)
+  dependency('zlib'),        # (Remote Desktop's packed pictures: rfb_encode.cc)
 ]
 
 # ── Compositor executable ──────────────────────────────────────────────────────
@@ -2017,6 +2018,15 @@ test('xserver app_data',
       ['core/xserver/tests/unit/xbus_policy_test.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+  test('xserver rfb_encode',
+    executable('xserver_rfb_encode_test',
+      ['core/xserver/tests/unit/rfb_encode_test.cc',
+       'core/xserver/src/rfb_encode.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, dependency('zlib')],
     ),
     suite : 'unit',
   )
