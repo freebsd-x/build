@@ -1021,7 +1021,7 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
@@ -2564,6 +2564,16 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # How the screens are used: both, the same on both, one; which is main, which side
+  test('xserver screens',
+    executable('xserver_screens_test',
+      'core/xserver/tests/unit/screens_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # PermissionStore — per-app capability grant logic + persistence
   test('xserver permission_store',
     executable('xserver_permission_store_test',
@@ -3030,7 +3040,7 @@ if gtest_dep.found()
       'core/xserver/src/color_filter_service.cc',
       'core/xserver/src/nightlight_service.cc',
       'core/xserver/src/touchpad_service.cc',
-      'core/xserver/src/display_scale_service.cc',
+      'core/xserver/src/screens_service.cc',
       'core/xserver/src/system_sounds_service.cc',
       'core/xserver/src/privacy_service.cc',
       'core/xserver/src/focus_mode_service.cc',
