@@ -44,7 +44,8 @@ cpp = meson.get_compiler('cpp')
 # system's is named before it, needed by our own code or not, and is what both use.
 pdfium_dep = declare_dependency(
   compile_args : ['-isystem', fontconfig_dep.get_variable('includedir') / 'pdfium'],
-  link_args    : ['-Wl,--push-state,--no-as-needed', '-L' + fontconfig_dep.get_variable('libdir'), '-lfreetype', '-Wl,--pop-state'],
+  # (One argument: taken apart, meson puts the library after the --pop-state.)
+  link_args    : ['-Wl,--push-state,--no-as-needed,-L' + fontconfig_dep.get_variable('libdir') + ',-lfreetype,--pop-state'],
   dependencies : cpp.find_library('pdfium', required : true, dirs : [fontconfig_dep.get_variable('libdir')]),
 )
 
