@@ -33,7 +33,6 @@ libpng_dep    = dependency('libpng16',        required : true)
 libjpeg_dep   = dependency('libjpeg',         required : true)
 thread_dep    = dependency('threads')
 xkbcommon_dep = dependency('xkbcommon',       required : true)
-cups_dep      = dependency('cups',            required : true)
 curl_dep      = dependency('libcurl',         required : true)
 
 cpp = meson.get_compiler('cpp')
@@ -340,7 +339,6 @@ compositor_deps = [
   freetype_dep, harfbuzz_dep, fontconfig_dep,
   thread_dep, libpng_dep, libjpeg_dep, xkbcommon_dep,
   libpam_dep, libcrypto_dep, libmd_dep, libarchive_dep, libutil_dep, libexecinfo_dep,
-  cups_dep,
   cpp.find_library('sdp'),   # (a headset's Hands-Free channel: bluetooth_audio.cc)
   dependency('zlib'),        # (Remote Desktop's packed pictures: rfb_encode.cc)
   cpp.find_library('ssl'),   # (... and its encrypted sign-in: rfb_tls.cc)
@@ -858,6 +856,15 @@ xarchive_exe = executable('xarchive',
   'core/xserver/daemons/xarchive/xarchive.cc',
   include_directories : inc_root,
   dependencies        : [libarchive_dep],
+  install             : true,
+)
+
+# Prints for com.freebsdx.Print: IPP to a printer that needs no driver, the PDF as it is or its
+# pages drawn by pdfium. Our own, in place of CUPS; one for each job, as the person printing.
+xprint_exe = executable('xprint',
+  'core/xserver/daemons/xprint/xprint.cc',
+  include_directories : inc_root,
+  dependencies        : [curl_dep, pdfium_dep],
   install             : true,
 )
 
@@ -1676,7 +1683,27 @@ if gtest_dep.found()
       'core/xserver/src/ipc_socket.cc',
       'core/xserver/src/xbus_message_pool.cc',
       include_directories : inc_root,
-      dependencies        : [gtest_dep, thread_dep, cups_dep],
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # A domain name in any script as DNS takes it (xn--), our own: curl needn't bring libidn2
+  test('xserver idn',
+    executable('xserver_idn_test',
+      'core/xserver/tests/unit/idn_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # IPP's messages and the raster pages, written and read back, and random bytes read
+  test('xserver ipp',
+    executable('xserver_ipp_test',
+      'core/xserver/tests/unit/ipp_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
     ),
     suite : 'unit',
   )
@@ -3113,7 +3140,7 @@ if gtest_dep.found()
       'core/xserver/src/broadcast_stub.cc',
       'core/xserver/src/priv_broker_stub.cc',
       include_directories : inc_root,
-      dependencies        : [gtest_dep, thread_dep, cups_dep, libcrypto_dep, libmd_dep],
+      dependencies        : [gtest_dep, thread_dep, libcrypto_dep, libmd_dep],
     ),
     suite   : 'smoke',
     timeout : 30,
