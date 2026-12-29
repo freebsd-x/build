@@ -1005,16 +1005,23 @@ test('startup time',
 # Our web engine's viewer, alone and as the Browser app, which builds it in and adds
 # Chromium for what it can't do yet. Both take the measurer's source, as xrender is in
 # libfbx-ui here and must exist only once.
-executable('xwebview',
+# (Compiled once for the two: the window's source takes the compiler over 2 GB.)
+xweb_window = static_library('xweb_window',
   'sdk/xweb/tools/xweb_view.cc', 'sdk/xweb/src/text_measurer.cc',
   include_directories : inc_root,
+  dependencies        : [freebsdx_ui_dep, xweb_dep],
+)
+executable('xwebview',
+  'sdk/xweb/tools/xweb_view_main.cc',
+  include_directories : inc_root,
+  link_whole          : xweb_window,
   dependencies        : [freebsdx_ui_dep, xweb_dep],
   install             : true,
 )
 executable('browser',
-  'apps/Browser.xapp/src/main.cc', 'sdk/xweb/tools/xweb_view.cc', 'sdk/xweb/src/text_measurer.cc',
+  'apps/Browser.xapp/src/main.cc',
   include_directories : inc_root,
-  cpp_args            : ['-DXWEB_VIEW_NO_MAIN'],
+  link_whole          : xweb_window,
   dependencies        : [freebsdx_ui_dep, xweb_dep],
   install             : true,
 )
