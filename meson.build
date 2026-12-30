@@ -2822,6 +2822,19 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # Whose packages are trusted: the keys imported, and no others
+  test('xserver pkg_signing',
+    executable('xserver_pkg_signing_test',
+      ['core/xserver/tests/unit/pkg_signing_test.cc',
+       'core/xserver/src/pkg_signing_service.cc',
+       'core/xserver/src/ipc_socket.cc',
+       'core/xserver/src/xbus_message_pool.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
   # CrashReporter service — spool scan/list/paginate/delete over XBus
   test('xserver crash_reporter',
     executable('xserver_crash_reporter_test',
