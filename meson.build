@@ -1666,6 +1666,19 @@ if gtest_dep.found()
     depends : xsmb_fake_exe,
     suite : 'unit',
   )
+  # xannounce's LLMNR over IPv6, on lo0 (skipped, 77, without IPv6 there)
+  test('xserver xannounce LLMNR over IPv6', find_program('python3'),
+    args    : ['-I', files('core/xserver/tests/smb/llmnr6.py'), xannounce_exe],
+    suite   : 'unit',
+    timeout : 60,
+  )
+  # ... and its WS-Discovery over IPv6 (a Probe written by our own asker, ws_discovery.h)
+  wsd_probe_exe = executable('xserver_wsd_probe', 'core/xserver/tests/smb/wsd_probe.cc', include_directories : inc_root)
+  test('xserver xannounce WS-Discovery over IPv6', find_program('python3'),
+    args    : ['-I', files('core/xserver/tests/smb/wsd6.py'), xannounce_exe, wsd_probe_exe],
+    suite   : 'unit',
+    timeout : 60,
+  )
   # (Skipped, 77, where Samba isn't installed: it's only the test's server.)
   test('xserver share_ops with Samba', find_program('python3'),
     args    : ['-B', files('core/xserver/tests/smb/real_share.py'), share_ops_test, xsmb_exe],
@@ -1693,6 +1706,24 @@ if gtest_dep.found()
     ),
     env   : ['XANNOUNCE=' + xannounce_exe.full_path()],
     depends : xannounce_exe,
+    suite : 'unit',
+  )
+  test('xserver netbios_answer',
+    executable('xserver_netbios_answer_test',
+      'core/xserver/tests/unit/netbios_answer_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+  test('xserver bare_name',
+    executable('xserver_bare_name_test',
+      'core/xserver/tests/unit/bare_name_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    env   : {'XANNOUNCE' : xannounce_exe.full_path()},
+    depends : [xannounce_exe],
     suite : 'unit',
   )
   test('xserver wsd_answer',
