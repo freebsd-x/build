@@ -1726,6 +1726,14 @@ if gtest_dep.found()
     depends : [xannounce_exe],
     suite : 'unit',
   )
+  test('xserver pin',
+    executable('xserver_pin_test',
+      'core/xserver/tests/unit/pin_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, libcrypt_dep],
+    ),
+    suite : 'unit',
+  )
   test('xserver wsd_answer',
     executable('xserver_wsd_answer_test',
       'core/xserver/tests/unit/wsd_answer_test.cc',
