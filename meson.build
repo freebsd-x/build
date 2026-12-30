@@ -881,6 +881,16 @@ xmtp_exe = executable('xmtp',
 # (xserver/smb/, MIT; no longer Samba's libsmbclient). Still shipped by the freebsd-x-shares port,
 # not installed from here, until a Windows computer and a network disk have been tried.
 # (windows_shares is kept for the port's arguments; nothing needs Samba to build now.)
+# The other way round: a folder of this computer's shared with others. One xsmbd for each
+# connection, started by xsessiond's listener on port 445 as the folders' owner, in Capsicum.
+xsmbd_exe = executable('xsmbd',
+  'core/xserver/daemons/xsmbd/xsmbd.cc',
+  include_directories : inc_root,
+  dependencies        : [libcrypto_dep],
+  install             : true,
+  install_dir         : get_option('libexecdir'),
+)
+
 xsmb_exe = executable('xsmb',
   'core/xserver/daemons/xsmb/xsmb.cc',
   include_directories : inc_root,
@@ -1039,7 +1049,7 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/sharing.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
@@ -1632,7 +1642,7 @@ if gtest_dep.found()
   )
   # Our SMB client: NTLMv2 and SPNEGO, SMB 2/3's frame and requests, and the client against a
   # made-up server in the test.
-  foreach t : ['smb_ntlm', 'smb2', 'smb2_ops', 'smb_client']
+  foreach t : ['smb_ntlm', 'smb2', 'smb2_ops', 'smb_client', 'smb_server']
     test('xserver ' + t,
       executable('xserver_' + t + '_test',
         'core/xserver/tests/unit/' + t + '_test.cc',
@@ -1642,6 +1652,17 @@ if gtest_dep.found()
       suite : 'unit',
     )
   endforeach
+  # (with the built xsmbd: a connection through the listener, run as whoever runs the tests)
+  test('xserver share_listener',
+    executable('xserver_share_listener_test',
+      'core/xserver/tests/unit/share_listener_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, libcrypto_dep, thread_dep],
+    ),
+    env   : ['XSMBD=' + xsmbd_exe.full_path()],
+    depends : xsmbd_exe,
+    suite : 'unit',
+  )
   test('xserver keychain',
     executable('xserver_keychain_test',
       'core/xserver/tests/unit/keychain_test.cc',
