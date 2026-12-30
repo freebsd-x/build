@@ -1142,6 +1142,9 @@ if gtest_dep.found()
     'apps/VideoPlayer.xapp/tests/subtitles_test.cc', 'apps/VideoPlayer.xapp/src/subtitles.cc',
     include_directories : inc_root,
     dependencies : [gtest_dep]))
+  test('chat matrix', executable('chat_matrix_test',
+    'apps/Chat.xapp/tests/matrix_test.cc',
+    dependencies : [gtest_dep]))
   test('music', executable('music_test',
     'apps/MusicPlayer.xapp/tests/music_test.cc', 'apps/MusicPlayer.xapp/src/library.cc',
     'apps/MusicPlayer.xapp/src/player.cc',
