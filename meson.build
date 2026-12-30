@@ -1100,6 +1100,7 @@ if gtest_dep.found()
     dependencies : [gtest_dep]))
   test('task manager', executable('tasks_test',
     'apps/TaskManager.xapp/tests/tasks_test.cc', 'apps/TaskManager.xapp/src/tasks.cc',
+    include_directories : include_directories('include'),
     dependencies : [gtest_dep]))
   test('maps places', executable('places_test',
     'apps/Maps.xapp/tests/places_test.cc', 'apps/Maps.xapp/src/places.cc',
