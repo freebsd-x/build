@@ -1154,6 +1154,17 @@ if gtest_dep.found()
   test('chat matrix', executable('chat_matrix_test',
     'apps/Chat.xapp/tests/matrix_test.cc',
     dependencies : [gtest_dep]))
+  # (Encrypted rooms: the group and pair ciphers, the device's keys, the key file, the server's part.)
+  foreach t : ['megolm', 'keys', 'olm', 'kept', 'e2e', 'attached', 'secure']
+    test('chat ' + t, executable('chat_' + t + '_test',
+      'apps/Chat.xapp/tests/' + t + '_test.cc',
+      include_directories : include_directories('apps/Chat.xapp/src'),
+      dependencies : [gtest_dep, dependency('libcrypto')]))
+  endforeach
+  # (The other person of the desktop test `chat-encrypted`; not installed.)
+  executable('chat_peer', 'apps/Chat.xapp/tests/chat_peer.cc',
+    include_directories : include_directories('apps/Chat.xapp/src'),
+    dependencies : [dependency('libcrypto')])
   test('music', executable('music_test',
     'apps/MusicPlayer.xapp/tests/music_test.cc', 'apps/MusicPlayer.xapp/src/library.cc',
     'apps/MusicPlayer.xapp/src/player.cc',
@@ -1292,7 +1303,7 @@ executable('chat',
   'apps/Chat.xapp/src/http.cc',
   'apps/Chat.xapp/src/store.cc',
   include_directories : inc_root,
-  dependencies        : [freebsdx_ui_dep, curl_dep],
+  dependencies        : [freebsdx_ui_dep, curl_dep, dependency('libcrypto')],
   install             : true,
 )
 
