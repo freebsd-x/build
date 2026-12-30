@@ -1058,9 +1058,8 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/sharing.cc', 'apps/Settings.xapp/src/mobile.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/signing.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/sharing.cc', 'apps/Settings.xapp/src/mobile.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
-  ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
   ['calendar',    'apps/Calendar.xapp/src/main.cc'],
   ['texteditor',  'apps/TextEditor.xapp/src/main.cc'],
