@@ -922,7 +922,7 @@ endif
 executable('xrecord',
   'core/xserver/daemons/xrecord/xrecord.cc',
   include_directories : inc_root,
-  dependencies        : [libavformat_dep, libavcodec_dep, libavutil_dep, libswscale_dep, dependency('openh264')],
+  dependencies        : [dependency('opus'), dependency('openh264')],
   install             : true,
 )
 
