@@ -808,7 +808,8 @@ libnetgraph_dep = cpp.find_library('netgraph', required : true)   # (the voice s
 xblued_exe = executable('xblued',
   ['core/xserver/daemons/xblued/xblued.cc'],
   include_directories : inc_root,
-  dependencies        : [libbluetooth_dep, libnetgraph_dep],
+  # (sdp and usbhid: what a keyboard or mouse says it is, and its reports)
+  dependencies        : [libbluetooth_dep, libnetgraph_dep, cpp.find_library('sdp'), cpp.find_library('usbhid')],
   install             : true,
 )
 
@@ -2506,6 +2507,16 @@ test('xserver app_data',
       ['core/xserver/tests/unit/hfp_ag_test.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # A Bluetooth keyboard's and mouse's reports as input events; random bytes too.
+  test('xserver bluetooth input',
+    executable('xserver_hid_events_test',
+      ['core/xserver/tests/unit/hid_events_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, cpp.find_library('usbhid')],
     ),
     suite : 'unit',
   )
