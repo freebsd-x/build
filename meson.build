@@ -3126,6 +3126,7 @@ if gtest_dep.found()
       'core/xserver/src/wol_service.cc',
       'core/xserver/src/mounted_vol_service.cc',
       'core/xserver/src/font_manager_service.cc',
+      'core/xserver/src/media_player_service.cc',
       'core/xserver/src/audio_service.cc',       # (a notification's sound; its test stubs Bluetooth)
       'core/xserver/src/mic_input.cc',
       'core/xserver/src/mono_audio_service.cc',
