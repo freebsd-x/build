@@ -891,6 +891,14 @@ xsmbd_exe = executable('xsmbd',
   install_dir         : get_option('libexecdir'),
 )
 
+# And says so on the network (mDNS, WS-Discovery), while folders are shared: never as root.
+xannounce_exe = executable('xannounce',
+  'core/xserver/daemons/xannounce/xannounce.cc',
+  include_directories : inc_root,
+  install             : true,
+  install_dir         : get_option('libexecdir'),
+)
+
 xsmb_exe = executable('xsmb',
   'core/xserver/daemons/xsmb/xsmb.cc',
   include_directories : inc_root,
@@ -1665,14 +1673,32 @@ if gtest_dep.found()
     )
   endforeach
   # (with the built xsmbd: a connection through the listener, run as whoever runs the tests)
+  test('xserver mdns_answer',
+    executable('xserver_mdns_answer_test',
+      'core/xserver/tests/unit/mdns_answer_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, thread_dep],
+    ),
+    env   : ['XANNOUNCE=' + xannounce_exe.full_path()],
+    depends : xannounce_exe,
+    suite : 'unit',
+  )
+  test('xserver wsd_answer',
+    executable('xserver_wsd_answer_test',
+      'core/xserver/tests/unit/wsd_answer_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
   test('xserver share_listener',
     executable('xserver_share_listener_test',
       'core/xserver/tests/unit/share_listener_test.cc',
       include_directories : inc_root,
       dependencies        : [gtest_dep, libcrypto_dep, thread_dep],
     ),
-    env   : ['XSMBD=' + xsmbd_exe.full_path()],
-    depends : xsmbd_exe,
+    env   : ['XSMBD=' + xsmbd_exe.full_path(), 'XANNOUNCE=' + xannounce_exe.full_path()],
+    depends : [xsmbd_exe, xannounce_exe],
     suite : 'unit',
   )
   test('xserver keychain',
