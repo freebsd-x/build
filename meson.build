@@ -288,7 +288,7 @@ sdk_incdir = get_option('includedir') / 'freebsdx'
 # as the Assistant does, which is also built on its own against what's installed here.)
 install_headers('include/shared/protocol.h', 'include/shared/logger.h', 'include/shared/icons.h',
                 'include/shared/aside.h', 'include/shared/app_data.h', 'include/shared/personal_data.h',
-                'include/shared/file_systems.h', 'include/shared/hangul_names.h',
+                'include/shared/file_systems.h', 'include/shared/hangul_names.h', 'include/shared/letter_case.h',
                 subdir : 'freebsdx/shared')
 # protocol.h includes its parts (review #10).
 install_subdir('include/shared/protocol',      install_dir : sdk_incdir / 'shared')
@@ -1147,7 +1147,7 @@ if gtest_dep.found()
     'apps/PDFViewer.xapp/src/system_fonts.cc',
     dependencies : [gtest_dep, pdfium_dep, fontconfig_dep]))
   test('terminal vt', executable('terminal_vt_test',
-    'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc',
+    'apps/Terminal.xapp/tests/vt_test.cc', 'apps/Terminal.xapp/src/vt.cc', include_directories : include_directories('include'),
     dependencies : [gtest_dep]))
 endif
 
@@ -1169,7 +1169,7 @@ if import('fs').is_file('apps/Code.xapp/src/main.cc')
     install             : true,
   )
   if gtest_dep.found()
-    test('code', executable('code_test', 'apps/Code.xapp/tests/core_test.cc', include_directories : include_directories('.'), dependencies : [gtest_dep]))
+    test('code', executable('code_test', 'apps/Code.xapp/tests/core_test.cc', include_directories : include_directories('.', 'include'), dependencies : [gtest_dep]))
   endif
 endif
 
