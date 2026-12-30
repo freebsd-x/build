@@ -85,20 +85,20 @@ libmd_dep      = cpp.find_library('md',      required : true)   # (the sum of a 
 libarchive_dep = cpp.find_library('archive', required : true)
 libexecinfo_dep = cpp.find_library('execinfo', required : true)  # backtrace() for crash_handler
 
-# FFmpeg — video/audio decode for VideoPlayer, Camera, MusicPlayer
+# FFmpeg — video/audio decode for VideoPlayer, Camera, MusicPlayer. (Its swresample isn't
+# used: sound is mixed and resampled by xkit/media.)
 if get_option('ffmpeg') == ''
   libavformat_dep   = dependency('libavformat',   required : true)
   libavcodec_dep    = dependency('libavcodec',    required : true)
   libavutil_dep     = dependency('libavutil',     required : true)
   libswscale_dep    = dependency('libswscale',    required : true)
-  libswresample_dep = dependency('libswresample', required : true)
 else
   # Our own (packaging/mkffmpeg.sh), in a folder of its own beside FreeBSD's and installed
   # with the programs, which look for it there. Its headers come before /usr/local/include's.
   ff_home = '/usr/local/lib/freebsdx/ffmpeg'
   ff_from = get_option('ffmpeg') + ff_home
   ff_deps = {}
-  foreach l : ['avformat', 'avcodec', 'avutil', 'swscale', 'swresample']
+  foreach l : ['avformat', 'avcodec', 'avutil', 'swscale']
     ff_deps += {l : declare_dependency(
       compile_args : ['-I' + ff_from / 'include'],
       link_args    : ['-Wl,-rpath,' + ff_home / 'lib', '-Wl,-rpath-link,' + ff_from / 'lib'],
@@ -109,14 +109,13 @@ else
   libavcodec_dep    = ff_deps['avcodec']
   libavutil_dep     = ff_deps['avutil']
   libswscale_dep    = ff_deps['swscale']
-  libswresample_dep = ff_deps['swresample']
   foreach d : ['bin', 'lib', 'licence']
     install_subdir(ff_from / d, install_dir : ff_home, exclude_directories : ['pkgconfig'], follow_symlinks : false)
   endforeach
 endif
 ffmpeg_deps = [
   libavformat_dep, libavcodec_dep, libavutil_dep,
-  libswscale_dep, libswresample_dep,
+  libswscale_dep,
 ]
 
 # gtest / gmock — consumed by unit tests throughout the tree. -Dtests=disabled
