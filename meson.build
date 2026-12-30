@@ -1461,7 +1461,7 @@ executable('xserver_visual_test',
    'core/xserver/src/drm_device.cc',
    'core/xserver/src/cursor_glyphs.cc'],
   include_directories : inc_root,
-  dependencies        : [libdrm_dep],
+  dependencies        : [libdrm_dep, thread_dep],
   install             : false,
 )
 
