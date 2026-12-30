@@ -1278,6 +1278,15 @@ executable('mail',
 # turned into text on this machine. Its answers can be read aloud by a voice
 # helper on this machine (tools/freebsdx-voice, which runs Piper: not linked).
 whisper_dep = dependency('whisper', required : get_option('voice'))
+executable('chat',
+  'apps/Chat.xapp/src/main.cc',
+  'apps/Chat.xapp/src/http.cc',
+  'apps/Chat.xapp/src/store.cc',
+  include_directories : inc_root,
+  dependencies        : [freebsdx_ui_dep, curl_dep],
+  install             : true,
+)
+
 assistant_srcs = files(
   'apps/Assistant.xapp/src/chat.cc',
   'apps/Assistant.xapp/src/chats.cc',
