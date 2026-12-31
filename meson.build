@@ -2013,6 +2013,16 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  test('xkit kept_aside',
+    executable('xkit_kept_aside_test',
+      ['sdk/xkit/tests/unit/kept_aside_test.cc',
+       'sdk/xkit/src/kept_aside.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xkit translator',
     executable('xkit_translator_test',
       ['sdk/xkit/tests/unit/translator_test.cc',
