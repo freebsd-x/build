@@ -1058,7 +1058,7 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/sharing.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/sharing.cc', 'apps/Settings.xapp/src/mobile.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['appmanager',  'apps/AppManager.xapp/src/main.cc'],
   ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
@@ -2084,6 +2084,16 @@ test('xserver app_data',
       ['core/xserver/tests/unit/nearby_test.cc', 'core/xserver/src/nearby.cc'],
       include_directories : inc_root,
       dependencies        : [gtest_dep, thread_dep],
+    ),
+    suite : 'unit',
+  )
+
+  # What a mobile modem says, and its root requests checked (modem_info.h, modem_ops.h) — pure logic
+  test('xserver modem_info',
+    executable('xserver_modem_info_test',
+      ['core/xserver/tests/unit/modem_info_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
     ),
     suite : 'unit',
   )
@@ -3246,6 +3256,7 @@ if gtest_dep.found()
       'core/xserver/src/scrolldir_service.cc',
       'core/xserver/src/micmute_service.cc',
       'core/xserver/src/gps_service.cc',
+      'core/xserver/src/modem_service.cc',
       'core/xserver/src/clipboard_service.cc',
       'core/xserver/src/clipboard_history_service.cc',
       'core/xserver/src/gamemode_service.cc',
