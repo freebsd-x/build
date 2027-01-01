@@ -2369,6 +2369,15 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  test('xserver start_up',
+    executable('xserver_start_up_test',
+      ['core/xserver/tests/unit/start_up_test.cc'],
+      include_directories : inc_root,
+      dependencies        : [gtest_dep, libutil_dep],
+    ),
+    suite : 'unit',
+  )
+
   test('xserver idle_policy',
     executable('xserver_idle_policy_test',
       ['core/xserver/tests/unit/idle_policy_test.cc'],
