@@ -2706,7 +2706,7 @@ test('xserver app_data',
     suite : 'unit',
   )
 
-  foreach t : ['install_plan', 'install_run', 'recovery_plan', 'recovery_erase', 'recovery_fill', 'first_person', 'aside']
+  foreach t : ['install_plan', 'install_run', 'recovery_plan', 'recovery_erase', 'recovery_fill', 'first_person', 'aside', 'early_log']
     test('xserver ' + t,
       executable('xserver_' + t + '_test',
         ['core/xserver/tests/unit/' + t + '_test.cc'],
