@@ -1937,6 +1937,16 @@ test('xserver app_data',
     suite : 'unit',
   )
 
+  # Which files apps get back in the next session
+  test('xserver open_files',
+    executable('xserver_open_files_test',
+      'core/xserver/tests/unit/open_files_test.cc',
+      include_directories : inc_root,
+      dependencies        : [gtest_dep],
+    ),
+    suite : 'unit',
+  )
+
   # What apps remember, and where their windows open
   test('xserver app_settings',
     executable('xserver_app_settings_test',
