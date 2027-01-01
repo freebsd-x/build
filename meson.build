@@ -410,10 +410,17 @@ endif
 # switching over a socket — it does seatd's job, there is no seatd. libpam for
 # auth; no compositor deps. See core/xserver/docs/xsessiond-design.md §16.
 xsessiond_exe = executable('xsessiond',
-  ['core/xserver/daemons/xsessiond/xsessiond.cc'],
+  ['core/xserver/daemons/xsessiond/xsessiond.cc', 'core/xserver/daemons/xsessiond/jail_shell.cc'],
   include_directories : inc_root,
-  dependencies        : [libpam_dep, libcrypt_dep, libutil_dep],   # (libutil: setusercontext)
+  dependencies        : [libpam_dep, libcrypt_dep, libutil_dep, cpp.find_library('jail', required : true)],   # (libutil: setusercontext; libjail: the jailed shell)
   install             : true,
+)
+
+# The jailed shell tried on a real computer, by hand and as root (not installed, no test).
+executable('jail_shell_check',
+  ['core/xserver/daemons/xsessiond/jail_shell_check.cc', 'core/xserver/daemons/xsessiond/jail_shell.cc'],
+  include_directories : inc_root,
+  dependencies        : [libutil_dep, cpp.find_library('jail', required : true)],
 )
 
 # What xsessiond runs to look for or install a new FreeBSD-X.
