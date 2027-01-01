@@ -187,6 +187,18 @@ install_data('core/xserver/data/faces/cat.png', 'core/xserver/data/faces/cup.png
              'core/xserver/data/faces/mountain.png', 'core/xserver/data/faces/rocket.png', 'core/xserver/data/faces/tree.png',
              install_dir : get_option('datadir') / 'freebsdx' / 'faces')
 
+# The desktop's own backgrounds, to choose in Settings (drawings in wallpapers/src), and their small copies.
+install_data('core/xserver/data/wallpapers/glow.png', 'core/xserver/data/wallpapers/blue.png',
+             'core/xserver/data/wallpapers/horizon.png', 'core/xserver/data/wallpapers/daylight.png',
+             'core/xserver/data/wallpapers/beam.png', 'core/xserver/data/wallpapers/blade.png',
+             'core/xserver/data/wallpapers/horizon-blue.png', 'core/xserver/data/wallpapers/daylight-blue.png',
+             install_dir : get_option('datadir') / 'freebsdx' / 'wallpapers')
+install_data('core/xserver/data/wallpapers/thumbs/glow.png', 'core/xserver/data/wallpapers/thumbs/blue.png',
+             'core/xserver/data/wallpapers/thumbs/horizon.png', 'core/xserver/data/wallpapers/thumbs/daylight.png',
+             'core/xserver/data/wallpapers/thumbs/beam.png', 'core/xserver/data/wallpapers/thumbs/blade.png',
+             'core/xserver/data/wallpapers/thumbs/horizon-blue.png', 'core/xserver/data/wallpapers/thumbs/daylight-blue.png',
+             install_dir : get_option('datadir') / 'freebsdx' / 'wallpapers' / 'thumbs')
+
 # The app bundles' manifests and icons (the shell's launcher, file types). The
 # bundles are separate repos under apps/, found at install time; their
 # sources stay behind.
@@ -1058,7 +1070,7 @@ executable('browser',
 
 foreach app : [
   ['demoapp',     'apps/DemoApp.xapp/src/main.cc'],
-  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/signing.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/sharing.cc', 'apps/Settings.xapp/src/mobile.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
+  ['settings_app',['apps/Settings.xapp/src/main.cc', 'apps/Settings.xapp/src/frame.cc', 'apps/Settings.xapp/src/moved.cc', 'apps/Settings.xapp/src/installed.cc', 'apps/Settings.xapp/src/signing.cc', 'apps/Settings.xapp/src/licences.cc', 'apps/Settings.xapp/src/printers.cc', 'apps/Settings.xapp/src/sharing.cc', 'apps/Settings.xapp/src/mobile.cc', 'apps/Settings.xapp/src/licence_list.cc', 'apps/Settings.xapp/src/afresh.cc', 'apps/Settings.xapp/src/backgrounds.cc', 'apps/Settings.xapp/src/advanced.cc', 'apps/Settings.xapp/src/accounts.cc', 'apps/Settings.xapp/src/multitasking.cc', 'apps/Settings.xapp/src/sound.cc', 'apps/Settings.xapp/src/notices.cc', 'apps/Settings.xapp/src/zones.cc', 'apps/Settings.xapp/src/screens.cc']],
   ['calculator',  ['apps/Calculator.xapp/src/main.cc', 'apps/Calculator.xapp/src/maths.cc']],
   ['files',       ['apps/Files.xapp/src/main.cc', 'apps/Files.xapp/src/desktop.cc']],
   ['calendar',    'apps/Calendar.xapp/src/main.cc'],
