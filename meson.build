@@ -1495,6 +1495,11 @@ executable('xserver_visual_test',
 )
 
 # What a hardware report holds of the log: nothing of what the person looked at.
+test('session vulkan driver', find_program('sh'),
+  args  : [files('core/xserver/tests/session_driver_test.sh'), files('core/xserver/session/freebsdx-session')],
+  suite : 'unit',
+)
+
 test('hwreport log', find_program('sh'),
   args  : [files('core/xserver/tests/hwreport_log_test.sh'), files('core/xserver/session/hwreport')],
   suite : 'unit',
